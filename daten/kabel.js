@@ -14,7 +14,7 @@ window.NETZ_KABEL = [
     ausserBetrieb: null,
     laengeKm: 6600,
     faserpaare: 8,
-    kapazitaetTbit: 200,
+    kapazitaetTbit: 160,
     eigner: ["Microsoft", "Meta", "Telxius"],
     konsortium: true,
     gebiet: "atlantik",
@@ -24,11 +24,15 @@ window.NETZ_KABEL = [
     ],
     weitereOrte: 0,
     text: {
-      de: "MAREA verbindet Virginia Beach in den USA mit Sopelana bei Bilbao in Spanien. Das Kabel wurde von Microsoft, Facebook (heute Meta) und Telxius gebaut und wird von Telxius betrieben.",
-      en: "MAREA connects Virginia Beach in the United States with Sopelana near Bilbao in Spain. The cable was built by Microsoft, Facebook (now Meta) and Telxius and is operated by Telxius.",
-      tr: "MAREA, ABD'deki Virginia Beach ile İspanya'da Bilbao yakınlarındaki Sopelana'yı birbirine bağlar. Kablo Microsoft, Facebook (bugünkü Meta) ve Telxius tarafından inşa edilmiştir ve Telxius tarafından işletilmektedir."
+      de: "MAREA verbindet Virginia Beach in den USA mit Sopelana bei Bilbao in Spanien. Das Kabel wurde von Microsoft, Facebook (heute Meta) und Telxius gebaut und wird von Telxius betrieben. Ausgelegt war es zur Fertigstellung 2017 auf 160 Tbit/s; neue Endtechnik hob die Auslegung später auf 200 Tbit/s.",
+      en: "MAREA connects Virginia Beach in the United States with Sopelana near Bilbao in Spain. The cable was built by Microsoft, Facebook (now Meta) and Telxius and is operated by Telxius. At completion in 2017 it was designed for 160 Tbit/s; new terminal equipment later raised the design capacity to 200 Tbit/s.",
+      tr: "MAREA, ABD'deki Virginia Beach ile İspanya'da Bilbao yakınlarındaki Sopelana'yı birbirine bağlar. Kablo Microsoft, Facebook (bugünkü Meta) ve Telxius tarafından inşa edilmiştir ve Telxius tarafından işletilmektedir. 2017'de tamamlandığında 160 Tbit/s için tasarlanmıştı; yeni uç ekipmanları tasarım kapasitesini daha sonra 200 Tbit/s'ye çıkardı."
     },
     quellen: [
+      {
+        name: "Microsoft: Celebrating the completion of an advanced subsea cable across the Atlantic (21.09.2017)",
+        url: "https://blogs.microsoft.com/blog/2017/09/21/celebrating-completion-advanced-subsea-cable-across-atlantic/"
+      },
       { name: "Telxius: Marea", url: "https://telxius.com/en/our-network/marea/" },
       {
         name: "Microsoft: Microsoft and Facebook to build subsea cable across Atlantic (2016)",
@@ -40,7 +44,7 @@ window.NETZ_KABEL = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "dunant",
@@ -48,7 +52,7 @@ window.NETZ_KABEL = [
     status: "betrieb",
     inBetrieb: "2021",
     ausserBetrieb: null,
-    laengeKm: null,
+    laengeKm: 6600,
     faserpaare: 12,
     kapazitaetTbit: 250,
     eigner: ["Google"],
@@ -66,13 +70,17 @@ window.NETZ_KABEL = [
     },
     quellen: [
       {
+        name: "Orange: Orange announces the landing of the Dunant submarine cable, in Vendée, France (13.03.2020)",
+        url: "https://newsroom.orange.com/orange-announces-the-landing-of-the-dunant-submarine-cable-in-vendee-france?lang=eng"
+      },
+      {
         name: "SubCom und Google: Dunant Submarine Cable System Ready for Service (03.02.2021)",
         url: "https://www.subcom.com/documents/2021/Dunant_RFS_Final_3FEBRUARY2021.pdf"
       },
       { name: "EXA Infrastructure: Our subsea cable systems", url: "https://exainfra.net/subsea-systems" }
     ],
-    offen: ["laengeKm"],
-    geprueftAm: "2026-11-17"
+    offen: [],
+    geprueftAm: "2026-11-30"
   },
   {
     id: "grace-hopper",
@@ -80,7 +88,7 @@ window.NETZ_KABEL = [
     status: "betrieb",
     inBetrieb: "2022",
     ausserBetrieb: null,
-    laengeKm: null,
+    laengeKm: 7191,
     faserpaare: 16,
     kapazitaetTbit: 352,
     eigner: ["Google"],
@@ -99,6 +107,10 @@ window.NETZ_KABEL = [
     },
     quellen: [
       {
+        name: "FCC: Public Notice SCL-00308S, Grace Hopper, Hauptstrang 6.354 km und Abzweig Bilbao 837 km (26.03.2021)",
+        url: "https://docs.fcc.gov/public/attachments/DOC-371104A1.pdf"
+      },
+      {
         name: "Google: Our Grace Hopper subsea cable has landed in the UK (14.09.2021)",
         url: "https://blog.google/company-news/inside-google/around-the-globe/google-europe/united-kingdom/our-grace-hopper-subsea-cable-has-landed-uk/"
       },
@@ -111,8 +123,8 @@ window.NETZ_KABEL = [
         url: "https://web.archive.org/web/20240306222355/https://www.datacenterdynamics.com/en/news/googles-grace-hopper-cable-now-live-between-new-york-and-cornwall/"
       }
     ],
-    offen: ["laengeKm"],
-    geprueftAm: "2026-11-17"
+    offen: [],
+    geprueftAm: "2026-11-30"
   },
   {
     id: "amitie",
@@ -196,8 +208,8 @@ window.NETZ_KABEL = [
     inBetrieb: "1998-05-01",
     ausserBetrieb: null,
     laengeKm: 14000,
-    faserpaare: 2,
-    kapazitaetTbit: 5.6,
+    faserpaare: 4,
+    kapazitaetTbit: 0.04,
     eigner: ["Colt Technology Services"],
     konsortium: false,
     gebiet: "atlantik",
@@ -209,11 +221,19 @@ window.NETZ_KABEL = [
     ],
     weitereOrte: 0,
     text: {
-      de: "Atlantic Crossing 1 verbindet Brookhaven im US-Bundesstaat New York mit Whitesand Bay in Cornwall, Beverwijk in den Niederlanden und Sylt in Deutschland. Nach Angaben der US-Behörde FCC ging das System am 1. Mai 1998 in Betrieb.",
-      en: "Atlantic Crossing 1 connects Brookhaven in the US state of New York with Whitesand Bay in Cornwall, Beverwijk in the Netherlands and Sylt in Germany. According to the US regulator FCC, the system commenced service on 1 May 1998.",
-      tr: "Atlantic Crossing 1, ABD'nin New York eyaletindeki Brookhaven'ı Cornwall'daki Whitesand Bay, Hollanda'daki Beverwijk ve Almanya'daki Sylt ile birbirine bağlar. ABD düzenleyici kurumu FCC'ye göre sistem 1 Mayıs 1998'de hizmete girmiştir."
+      de: "Atlantic Crossing 1 verbindet Brookhaven im US-Bundesstaat New York mit Whitesand Bay in Cornwall, Beverwijk in den Niederlanden und Sylt in Deutschland. Nach Angaben der US-Behörde FCC ging das System am 1. Mai 1998 in Betrieb. Ausgelegt war es 1997 auf 40 Gbit/s; nach Aufrüstungen nennt die FCC 2023 eine Auslegung von 5.600 Gbit/s je Segment.",
+      en: "Atlantic Crossing 1 connects Brookhaven in the US state of New York with Whitesand Bay in Cornwall, Beverwijk in the Netherlands and Sylt in Germany. According to the US regulator FCC, the system commenced service on 1 May 1998. In 1997 it was designed for 40 Gbit/s; after upgrades the FCC stated a design capacity of 5,600 Gbit/s per segment in 2023.",
+      tr: "Atlantic Crossing 1, ABD'nin New York eyaletindeki Brookhaven'ı Cornwall'daki Whitesand Bay, Hollanda'daki Beverwijk ve Almanya'daki Sylt ile birbirine bağlar. ABD düzenleyici kurumu FCC'ye göre sistem 1 Mayıs 1998'de hizmete girmiştir. 1997'de 40 Gbit/s için tasarlanmıştı; yükseltmelerin ardından FCC 2023'te segment başına 5.600 Gbit/s tasarım kapasitesi belirtti."
     },
     quellen: [
+      {
+        name: "FCC: Cable Landing License AC-1, DA 97-2034 (23.09.1997)",
+        url: "https://transition.fcc.gov/Bureaus/International/Orders/1997/da972034.txt"
+      },
+      {
+        name: "Lightwave: Submarine system crosses Atlantic at 40 Gbits/sec (01.06.1997)",
+        url: "https://www.lightwaveonline.com/business/market-research/article/16652287/submarine-system-crosses-atlantic-at-40-gbits-sec"
+      },
       {
         name: "FCC: Public Notice DA 23-945, Cable Landing License AC-1 (12.10.2023)",
         url: "https://docs.fcc.gov/public/attachments/DA-23-945A1.pdf"
@@ -228,7 +248,7 @@ window.NETZ_KABEL = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "apollo",
@@ -404,7 +424,7 @@ window.NETZ_KABEL = [
       { name: "EllaLink: Q&A", url: "https://ella.link/questions/" }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "sacs",
@@ -412,7 +432,7 @@ window.NETZ_KABEL = [
     status: "betrieb",
     inBetrieb: "2018",
     ausserBetrieb: null,
-    laengeKm: null,
+    laengeKm: 6165,
     faserpaare: 4,
     kapazitaetTbit: 40,
     eigner: ["Angola Cables"],
@@ -430,6 +450,10 @@ window.NETZ_KABEL = [
     },
     quellen: [
       {
+        name: "Angola Cables: Cable System connecting Africa and the Americas reaches a major milestone (20.04.2017)",
+        url: "https://www.newswire.ca/news-releases/angola-cables-cable-system-connecting-africa-and-the-americas-reaches-a-major-milestones-to-create-a-new-route-for-internet-traffic-619956023.html"
+      },
+      {
         name: "Submarine Networks: SACS",
         url: "https://www.submarinenetworks.com/en/systems/brazil-africa/sacs"
       },
@@ -438,8 +462,8 @@ window.NETZ_KABEL = [
         url: "https://www.lightwaveonline.com/network-design/high-speed-networks/article/16676017/south-atlantic-cable-system-between-angola-and-brazil-completes-construction"
       }
     ],
-    offen: ["laengeKm"],
-    geprueftAm: "2026-11-17"
+    offen: [],
+    geprueftAm: "2026-11-30"
   },
   {
     id: "equiano",
@@ -501,11 +525,15 @@ window.NETZ_KABEL = [
     ],
     weitereOrte: 41,
     text: {
-      de: "2Africa führt rund um den afrikanischen Kontinent und verbindet ihn mit Europa und dem Nahen Osten. Das Konsortium aus acht Unternehmen meldete im November 2025 die Fertigstellung des Kernsystems; die Erweiterung Pearls in die Golfregion, nach Pakistan und Indien ist für 2026 angekündigt.",
-      en: "2Africa runs around the African continent and connects it with Europe and the Middle East. The consortium of eight companies announced the completion of the core system in November 2025; the Pearls extension to the Gulf region, Pakistan and India is announced for 2026.",
-      tr: "2Africa, Afrika kıtasının çevresini dolaşır ve kıtayı Avrupa ve Orta Doğu'ya bağlar. Sekiz şirketten oluşan konsorsiyum, çekirdek sistemin tamamlandığını Kasım 2025'te duyurmuştur; Körfez bölgesine, Pakistan'a ve Hindistan'a uzanan Pearls uzantısı 2026 için açıklanmıştır."
+      de: "2Africa führt rund um den afrikanischen Kontinent und verbindet ihn mit Europa und dem Nahen Osten. Das Konsortium aus acht Unternehmen meldete im November 2025 die Fertigstellung des Kernsystems; die Erweiterung Pearls in die Golfregion, nach Pakistan und Indien ist für 2026 angekündigt. Ausgelegt ist es für bis zu 16 Faserpaare; im Westabschnitt von England bis Südafrika liegen 8 im Hauptstrang, im Mittelmeer 16.",
+      en: "2Africa runs around the African continent and connects it with Europe and the Middle East. The consortium of eight companies announced the completion of the core system in November 2025; the Pearls extension to the Gulf region, Pakistan and India is announced for 2026. It is designed for up to 16 fibre pairs; on the west segment from England to South Africa the trunk has 8, in the Mediterranean 16.",
+      tr: "2Africa, Afrika kıtasının çevresini dolaşır ve kıtayı Avrupa ve Orta Doğu'ya bağlar. Sekiz şirketten oluşan konsorsiyum, çekirdek sistemin tamamlandığını Kasım 2025'te duyurmuştur; Körfez bölgesine, Pakistan'a ve Hindistan'a uzanan Pearls uzantısı 2026 için açıklanmıştır. En fazla 16 fiber çifti için tasarlanmıştır; İngiltere'den Güney Afrika'ya uzanan batı bölümünde ana hatta 8, Akdeniz'de 16 fiber çifti vardır."
     },
     quellen: [
+      {
+        name: "Telecom Egypt für das 2Africa-Konsortium: The Completion of 2Africa (19.11.2025)",
+        url: "https://ir.te.eg/en/CorporateNews/PressRelease/232/The-Completion-of-2Africa-A-Consortium-Milestone-for-Global-Connectivity"
+      },
       { name: "2Africa: FAQ", url: "https://www.2africacable.net/faq" },
       {
         name: "Meta Engineering: Announcing the Completion of the Core 2Africa System (17.11.2025)",
@@ -517,7 +545,7 @@ window.NETZ_KABEL = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "ace",
@@ -527,7 +555,7 @@ window.NETZ_KABEL = [
     ausserBetrieb: null,
     laengeKm: 17000,
     faserpaare: null,
-    kapazitaetTbit: 20,
+    kapazitaetTbit: 5.12,
     eigner: ["Orange", "Sonatel", "MEO", "Bayobab", "Canalink", "International Mauritania Telecom"],
     konsortium: true,
     gebiet: "afrika",
@@ -547,11 +575,15 @@ window.NETZ_KABEL = [
     ],
     weitereOrte: 7,
     text: {
-      de: "ACE führt von Penmarch in Frankreich entlang der afrikanischen Westküste bis Südafrika. Das Kabel eines Konsortiums aus 20 Mitgliedern ging am 15. Dezember 2012 in Betrieb.",
-      en: "ACE runs from Penmarch in France along the west coast of Africa to South Africa. The cable of a consortium of 20 members was put into service on 15 December 2012.",
-      tr: "ACE, Fransa'daki Penmarch'tan Afrika'nın batı kıyısı boyunca Güney Afrika'ya uzanır. 20 üyeli bir konsorsiyuma ait olan kablo 15 Aralık 2012'de hizmete girmiştir."
+      de: "ACE führt von Penmarch in Frankreich entlang der afrikanischen Westküste bis Südafrika. Das Kabel eines Konsortiums aus 20 Mitgliedern ging am 15. Dezember 2012 in Betrieb. Zur Inbetriebnahme war es auf 5,12 Tbit/s ausgelegt; seit Juni 2021 nennt das Konsortium 20 Tbit/s.",
+      en: "ACE runs from Penmarch in France along the west coast of Africa to South Africa. The cable of a consortium of 20 members was put into service on 15 December 2012. At commissioning it was designed for 5.12 Tbit/s; since June 2021 the consortium has stated 20 Tbit/s.",
+      tr: "ACE, Fransa'daki Penmarch'tan Afrika'nın batı kıyısı boyunca Güney Afrika'ya uzanır. 20 üyeli bir konsorsiyuma ait olan kablo 15 Aralık 2012'de hizmete girmiştir. Hizmete girdiğinde 5,12 Tbit/s için tasarlanmıştı; konsorsiyum Haziran 2021'den beri 20 Tbit/s belirtiyor."
     },
     quellen: [
+      {
+        name: "Developing Telecoms: First phase of intercontinental cable goes live (2013)",
+        url: "https://developingtelecoms.com/telecom-technology/optical-fixed-networks/4306-first-phase-of-intercontinental-cable-goes-live.html"
+      },
       {
         name: "ACE Consortium: Submarine Cable",
         url: "https://www.ace-submarinecable.com/en/submarine-cable/"
@@ -560,7 +592,7 @@ window.NETZ_KABEL = [
       { name: "ACE Consortium: Members", url: "https://www.ace-submarinecable.com/en/members/" }
     ],
     offen: ["faserpaare"],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "wacs",
@@ -570,7 +602,7 @@ window.NETZ_KABEL = [
     ausserBetrieb: null,
     laengeKm: 14530,
     faserpaare: 4,
-    kapazitaetTbit: 14.5,
+    kapazitaetTbit: 5.12,
     eigner: ["Telkom", "MTN", "Vodacom", "Tata Communications", "Angola Cables", "Telecom Namibia"],
     konsortium: true,
     gebiet: "afrika",
@@ -586,6 +618,10 @@ window.NETZ_KABEL = [
     },
     quellen: [
       {
+        name: "ITWeb: WACS to boost Telkom (11.05.2012)",
+        url: "https://www.itweb.co.za/article/wacs-to-boost-telkom/rKPNG8v8Ang74mwD"
+      },
+      {
         name: "Submarine Networks: WACS Overview",
         url: "https://www.submarinenetworks.com/en/systems/euro-africa/wacs/wacs-overview"
       },
@@ -595,7 +631,7 @@ window.NETZ_KABEL = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "sat-3-wasc",
@@ -603,7 +639,7 @@ window.NETZ_KABEL = [
     status: "betrieb",
     inBetrieb: "2001",
     ausserBetrieb: null,
-    laengeKm: 13000,
+    laengeKm: 14350,
     faserpaare: null,
     kapazitaetTbit: 0.12,
     eigner: ["AT&T", "France Telecom", "VSNL", "Telkom SA", "Nitel", "Sonatel"],
@@ -629,6 +665,10 @@ window.NETZ_KABEL = [
       tr: "SAT-3/WASC, Portekiz ve İspanya'yı Afrika'nın batı kıyısı boyunca Güney Afrika'ya bağlar. Melkbosstrand'da SAFE kablosuna bağlanır."
     },
     quellen: [
+      {
+        name: "Konsortium SAT-3/WASC/SAFE und Alcatel-Lucent: Abschluss der Aufrüstung, 14.350 km (01.09.2014, Abdruck bei Ocean News)",
+        url: "https://oceannews.com/news/subsea-cable/sat-3-wasc-safe-consortium-and-alcatel-lucent-complete-upgrade-of-cable-system-linking-europe-to-the-west-coast-of-africa/"
+      },
       { name: "WIOCC: SAT 3/WASC Subsea Cable System", url: "https://www.wiocc.net/sat-3" },
       {
         name: "Submarine Networks: SAT-3/WASC",
@@ -636,7 +676,7 @@ window.NETZ_KABEL = [
       }
     ],
     offen: ["faserpaare"],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "mainone",
@@ -668,7 +708,7 @@ window.NETZ_KABEL = [
       }
     ],
     offen: ["faserpaare", "kapazitaetTbit"],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "mednautilus",
@@ -676,7 +716,7 @@ window.NETZ_KABEL = [
     status: "betrieb",
     inBetrieb: "2001",
     ausserBetrieb: null,
-    laengeKm: 7500,
+    laengeKm: 11000,
     faserpaare: null,
     kapazitaetTbit: null,
     eigner: ["Sparkle"],
@@ -698,6 +738,10 @@ window.NETZ_KABEL = [
     },
     quellen: [
       {
+        name: "Sparkle: Agreement with INGV to Test the Use of Submarine Fibre Optic Cables to Detect Seismic Phenomena, Gesamtlänge 11.000 km (10.12.2024)",
+        url: "https://gruppotim.it/en/press-archive/sparkle/2024/PR-Sparkle-Agreement-with-INGV.html"
+      },
+      {
         name: "Sparkle: Pressemitteilung MedNautilus (24.04.2012)",
         url: "https://www.tisparkle.com/media/press-release/mednautilus-new-cloud-solutions-now-available-for-turkish-corporate-customers"
       },
@@ -707,7 +751,7 @@ window.NETZ_KABEL = [
       }
     ],
     offen: ["faserpaare", "kapazitaetTbit"],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "kafos",
@@ -846,7 +890,7 @@ window.NETZ_KABEL = [
     id: "blue",
     name: "Blue",
     status: "betrieb",
-    inBetrieb: null,
+    inBetrieb: "2023-09-07",
     ausserBetrieb: null,
     laengeKm: null,
     faserpaare: 16,
@@ -856,15 +900,34 @@ window.NETZ_KABEL = [
     gebiet: "mittelmeer",
     orte: [
       { name: "Genoa", land: "IT", lat: 44.41, lon: 8.93 },
+      { name: "Palermo", land: "IT", lat: 38.12, lon: 13.36 },
+      { name: "Chania", land: "GR", lat: 35.51, lon: 24.02 },
+      { name: "Yeroskipos", land: "CY", lat: 34.76, lon: 32.47 },
       { name: "Tel Aviv", land: "IL", lat: 32.09, lon: 34.78 }
     ],
-    weitereOrte: 2,
+    weitereOrte: 0,
     text: {
-      de: "Blue ist der Mittelmeerabschnitt des von Google geführten Kabelprojekts Blue-Raman und verbindet Italien, Frankreich, Griechenland und Israel. Das Kabel hat 16 Faserpaare; Sparkle betreibt auf derselben Trasse sein eigenes Kabel BlueMed mit vier Faserpaaren.",
-      en: "Blue is the Mediterranean section of the Google-led Blue-Raman cable project and connects Italy, France, Greece and Israel. The cable has 16 fibre pairs; Sparkle operates its own BlueMed cable with four fibre pairs along the same route.",
-      tr: "Blue, Google'ın önderlik ettiği Blue-Raman kablo projesinin Akdeniz bölümüdür ve İtalya, Fransa, Yunanistan ile İsrail'i birbirine bağlar. Kablo 16 fiber çiftine sahiptir; Sparkle aynı güzergâhta dört fiber çiftli kendi BlueMed kablosunu işletmektedir."
+      de: "Blue ist der Mittelmeerabschnitt des von Google geführten Kabelprojekts Blue-Raman und verbindet Italien, Frankreich, Griechenland und Israel. Das Kabel hat 16 Faserpaare; Sparkle betreibt auf derselben Trasse sein eigenes Kabel BlueMed mit vier Faserpaaren. Den ersten Abschnitt von Palermo über Genua nach Mailand hat Sparkle am 7. September 2023 in Betrieb genommen; die Strecke zwischen Europa und Israel ist laut Presse von Januar 2026 fertig gebaut. Eine Inbetriebnahme des ganzen Systems ist nicht belegt; Sparkle nannte im September 2026 für Blue-Raman weiter 2026 als Ziel. Für die Länge nennen Sparkle und die Europäische Investitionsbank verschiedene Werte, deshalb steht sie offen.",
+      en: "Blue is the Mediterranean section of the Google-led Blue-Raman cable project and connects Italy, France, Greece and Israel. The cable has 16 fibre pairs; Sparkle operates its own BlueMed cable with four fibre pairs along the same route. Sparkle put the first section from Palermo via Genoa to Milan into service on 7 September 2023; according to press reports from January 2026, the route between Europe and Israel has been completed. Commissioning of the whole system has not been confirmed; in September 2026 Sparkle still named 2026 as the target for Blue-Raman. Sparkle and the European Investment Bank give different lengths, so the length is left open.",
+      tr: "Blue, Google'ın önderlik ettiği Blue-Raman kablo projesinin Akdeniz bölümüdür ve İtalya, Fransa, Yunanistan ile İsrail'i birbirine bağlar. Kablo 16 fiber çiftine sahiptir; Sparkle aynı güzergâhta dört fiber çiftli kendi BlueMed kablosunu işletmektedir. Sparkle, Palermo'dan Cenova üzerinden Milano'ya uzanan ilk bölümü 7 Eylül 2023'te hizmete aldı; Ocak 2026 tarihli basın haberlerine göre Avrupa ile İsrail arasındaki hat tamamlandı. Tüm sistemin hizmete alındığı doğrulanmadı; Sparkle Eylül 2026'da Blue-Raman için hedefi yine 2026 olarak verdi. Sparkle ile Avrupa Yatırım Bankası farklı uzunluklar verdiği için uzunluk açık bırakıldı."
     },
     quellen: [
+      {
+        name: "Sparkle: Corporate Presentation, Blue Raman Target RFS 2026 (09/2026)",
+        url: "https://www.tisparkle.com/sites/en/files/2026-09/Sparkle%20Corporate%20Presentation%20September%202026%20.pdf"
+      },
+      {
+        name: "Sparkle: Sparkle Activates Service on BlueMed Between Palermo, Genoa, and Milan (07.09.2023)",
+        url: "https://www.gruppotim.it/en/press-archive/sparkle/2023/PR-Sparkle-Activates-Service-on-BlueMed-Between-Palermo,-Genoa,-and-Milan.html"
+      },
+      {
+        name: "Sparkle: Sparkle brings the BlueMed cable to Crete (24.05.2024, veröffentlicht vom italienischen Außenministerium)",
+        url: "https://www.esteri.it/en/sala_stampa/archivionotizie/approfondimenti/2024/05/sparkle-porta-il-cavo-bluemed-a-creta-e-apre-una-nuova-rotta-digitale/"
+      },
+      {
+        name: "Globes: Int'l fiber optic project delays put Israel at risk (21.01.2026)",
+        url: "https://en.globes.co.il/en/article-intl-fiber-optic-project-delays-put-israel-at-risk-1001532640"
+      },
       {
         name: "Sparkle: Sparkle to Build Blue and Raman Submarine Cable Systems in Collaboration with Google (29.07.2021)",
         url: "https://www.tisparkle.com/sparkle-blue-raman-submarine-cable-google"
@@ -878,8 +941,8 @@ window.NETZ_KABEL = [
         url: "https://www.tisparkle.com/media/press-release/sparkle-bluemed-submarine-cable-lands-cyprus"
       }
     ],
-    offen: ["status", "inBetrieb", "laengeKm", "kapazitaetTbit", "orte"],
-    geprueftAm: "2026-11-17"
+    offen: ["laengeKm", "kapazitaetTbit", "orte"],
+    geprueftAm: "2026-11-30"
   },
   {
     id: "c-lion1",
@@ -924,7 +987,7 @@ window.NETZ_KABEL = [
     ausserBetrieb: null,
     laengeKm: 1205,
     faserpaare: 2,
-    kapazitaetTbit: 11,
+    kapazitaetTbit: 0.72,
     eigner: ["Korda Networks"],
     konsortium: false,
     gebiet: "nord-ostsee",
@@ -935,9 +998,9 @@ window.NETZ_KABEL = [
     ],
     weitereOrte: 0,
     text: {
-      de: "FARICE-1 verbindet Seyðisfjörður in Island mit Dunnet Bay in Schottland und hat einen Abzweig nach Funningsfjørður auf den Färöern. Das Kabel ging im Januar 2004 in Betrieb und gehört dem staatlichen isländischen Betreiber Korda Networks, früher Farice.",
-      en: "FARICE-1 connects Seyðisfjörður in Iceland with Dunnet Bay in Scotland and has a branch to Funningsfjørður in the Faroe Islands. The cable entered commercial operation in January 2004 and is owned by the Icelandic state operator Korda Networks, formerly Farice.",
-      tr: "FARICE-1, İzlanda'daki Seyðisfjörður'u İskoçya'daki Dunnet Bay'e bağlar ve Faroe Adaları'ndaki Funningsfjørður'a uzanan bir kola sahiptir. Kablo Ocak 2004'te hizmete girmiştir ve eski adı Farice olan, İzlanda devletine ait Korda Networks'e aittir."
+      de: "FARICE-1 verbindet Seyðisfjörður in Island mit Dunnet Bay in Schottland und hat einen Abzweig nach Funningsfjørður auf den Färöern. Das Kabel ging im Januar 2004 in Betrieb und gehört dem staatlichen isländischen Betreiber Korda Networks, früher Farice. Ausgelegt war es zum Start auf 720 Gbit/s, nach Aufrüstungen nennt der Betreiber bis zu 11 Tbit/s.",
+      en: "FARICE-1 connects Seyðisfjörður in Iceland with Dunnet Bay in Scotland and has a branch to Funningsfjørður in the Faroe Islands. The cable entered commercial operation in January 2004 and is owned by the Icelandic state operator Korda Networks, formerly Farice. At launch it was designed for 720 Gbit/s; after upgrades the operator states up to 11 Tbit/s.",
+      tr: "FARICE-1, İzlanda'daki Seyðisfjörður'u İskoçya'daki Dunnet Bay'e bağlar ve Faroe Adaları'ndaki Funningsfjørður'a uzanan bir kola sahiptir. Kablo Ocak 2004'te hizmete girmiştir ve eski adı Farice olan, İzlanda devletine ait Korda Networks'e aittir. Açılışta 720 Gbit/s için tasarlanmıştı; yükseltmelerin ardından işletmeci 11 Tbit/s'ye kadar kapasite belirtiyor."
     },
     quellen: [
       {
@@ -951,7 +1014,7 @@ window.NETZ_KABEL = [
       { name: "Korda Networks: About Korda Networks", url: "https://www.korda.is/en/about-korda" }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "danice",
@@ -961,7 +1024,7 @@ window.NETZ_KABEL = [
     ausserBetrieb: null,
     laengeKm: 2304,
     faserpaare: 4,
-    kapazitaetTbit: 40,
+    kapazitaetTbit: 5.12,
     eigner: ["Korda Networks"],
     konsortium: false,
     gebiet: "nord-ostsee",
@@ -971,9 +1034,9 @@ window.NETZ_KABEL = [
     ],
     weitereOrte: 0,
     text: {
-      de: "DANICE verbindet Landeyjar an der Südküste Islands mit Blaabjerg in Dänemark. Das Kabel ging im September 2009 in Betrieb und gehört Korda Networks, früher Farice.",
-      en: "DANICE connects Landeyjar on the south coast of Iceland with Blaabjerg in Denmark. The cable entered commercial operation in September 2009 and is owned by Korda Networks, formerly Farice.",
-      tr: "DANICE, İzlanda'nın güney kıyısındaki Landeyjar'ı Danimarka'daki Blaabjerg'e bağlar. Kablo Eylül 2009'da hizmete girmiştir ve eski adı Farice olan Korda Networks'e aittir."
+      de: "DANICE verbindet Landeyjar an der Südküste Islands mit Blaabjerg in Dänemark. Das Kabel ging im September 2009 in Betrieb und gehört Korda Networks, früher Farice. Ausgelegt war es auf 5,12 Tbit/s; seit einer Aufrüstung 2023 sind laut Betreiber bis zu 40 Tbit/s möglich.",
+      en: "DANICE connects Landeyjar on the south coast of Iceland with Blaabjerg in Denmark. The cable entered commercial operation in September 2009 and is owned by Korda Networks, formerly Farice. It was designed for 5.12 Tbit/s; since an upgrade in 2023 the operator says up to 40 Tbit/s are possible.",
+      tr: "DANICE, İzlanda'nın güney kıyısındaki Landeyjar'ı Danimarka'daki Blaabjerg'e bağlar. Kablo Eylül 2009'da hizmete girmiştir ve eski adı Farice olan Korda Networks'e aittir. 5,12 Tbit/s için tasarlanmıştı; işletmeciye göre 2023'teki bir yükseltmeden beri 40 Tbit/s'ye kadar mümkün."
     },
     quellen: [
       {
@@ -987,7 +1050,7 @@ window.NETZ_KABEL = [
       { name: "Korda Networks: About Korda Networks", url: "https://www.korda.is/en/about-korda" }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "svalbard-undersea-cable-system",
@@ -1023,7 +1086,7 @@ window.NETZ_KABEL = [
       }
     ],
     offen: ["kapazitaetTbit"],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "atlantic-telegraph-1858",
@@ -1179,7 +1242,7 @@ window.NETZ_KABEL = [
     ausserBetrieb: null,
     laengeKm: 18800,
     faserpaare: 2,
-    kapazitaetTbit: 4.6,
+    kapazitaetTbit: 1.28,
     eigner: [
       "Singtel",
       "Orange",
@@ -1212,12 +1275,16 @@ window.NETZ_KABEL = [
     },
     quellen: [
       {
+        name: "Fujitsu: Fujitsu Completes Construction of SEA-ME-WE 4 Submarine Cable Network (13.12.2005)",
+        url: "https://info.archives.global.fujitsu/global/about/resources/news/press-releases/2005/1213-01.html"
+      },
+      {
         name: "Submarine Networks: SEA-ME-WE 4",
         url: "https://www.submarinenetworks.com/en/systems/asia-europe-africa/smw4"
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "sea-me-we-5",
@@ -1275,7 +1342,7 @@ window.NETZ_KABEL = [
     inBetrieb: null,
     ausserBetrieb: null,
     laengeKm: 21700,
-    faserpaare: 8,
+    faserpaare: null,
     kapazitaetTbit: 120,
     eigner: ["Singtel", "Orange", "Bharti Airtel", "Telecom Egypt", "Microsoft", "Telekom Malaysia"],
     konsortium: true,
@@ -1296,11 +1363,15 @@ window.NETZ_KABEL = [
     ],
     weitereOrte: 5,
     text: {
-      de: "SEA-ME-WE 6 soll Singapur über den Indischen Ozean, das Rote Meer und Ägypten mit Marseille verbinden, die Landstrecke in Ägypten führt von Ras Ghareb nach Port Said. Das Konsortium aus 16 Unternehmen nannte bei Vertragsbeginn 2022 das erste Quartal 2025 als Ziel, der Abschluss der beiden Anlandungen in Ägypten wurde im Juli 2025 gemeldet.",
-      en: "SEA-ME-WE 6 is to connect Singapore with Marseille via the Indian Ocean, the Red Sea and Egypt, with a terrestrial segment in Egypt from Ras Ghareb to Port Said. The consortium of 16 companies named the first quarter of 2025 as its target when the contract came into force in 2022, and the completion of the two landings in Egypt was announced in July 2025.",
-      tr: "SEA-ME-WE 6, Singapur'u Hint Okyanusu, Kızıldeniz ve Mısır üzerinden Marsilya'ya bağlayacak, Mısır'daki kara bölümü Ras Ghareb'den Port Said'e uzanıyor. 16 şirketten oluşan konsorsiyum 2022'de sözleşme yürürlüğe girdiğinde hedef olarak 2025'in ilk çeyreğini açıklamıştı, Mısır'daki iki karaya çıkışın tamamlandığı Temmuz 2025'te duyuruldu."
+      de: "SEA-ME-WE 6 soll Singapur über den Indischen Ozean, das Rote Meer und Ägypten mit Marseille verbinden, die Landstrecke in Ägypten führt von Ras Ghareb nach Port Said. Das Konsortium aus 16 Unternehmen nannte bei Vertragsbeginn 2022 das erste Quartal 2025 als Ziel, der Abschluss der beiden Anlandungen in Ägypten wurde im Juli 2025 gemeldet. Ein Konsortialmitglied meldete im August 2026, die zuletzt für den 30. März 2027 geplante Abnahme sei wieder unsicher, unter anderem wegen der Sperrung der Straße von Hormus. Die Zahl der Faserpaare ist je Abschnitt verschieden; genannt werden 8 und 10.",
+      en: "SEA-ME-WE 6 is to connect Singapore with Marseille via the Indian Ocean, the Red Sea and Egypt, with a terrestrial segment in Egypt from Ras Ghareb to Port Said. The consortium of 16 companies named the first quarter of 2025 as its target when the contract came into force in 2022, and the completion of the two landings in Egypt was announced in July 2025. In August 2026 a consortium member reported that the project acceptance, last planned for 30 March 2027, was uncertain again, partly because of the closure of the Strait of Hormuz. The number of fibre pairs differs by segment; figures of 8 and 10 are given.",
+      tr: "SEA-ME-WE 6, Singapur'u Hint Okyanusu, Kızıldeniz ve Mısır üzerinden Marsilya'ya bağlayacak, Mısır'daki kara bölümü Ras Ghareb'den Port Said'e uzanıyor. 16 şirketten oluşan konsorsiyum 2022'de sözleşme yürürlüğe girdiğinde hedef olarak 2025'in ilk çeyreğini açıklamıştı, Mısır'daki iki karaya çıkışın tamamlandığı Temmuz 2025'te duyuruldu. Bir konsorsiyum üyesi Ağustos 2026'da, en son 30 Mart 2027'ye planlanan kabulün Hürmüz Boğazı'nın kapanması gibi nedenlerle yeniden belirsizleştiğini bildirdi. Fiber çifti sayısı bölümden bölüme değişir; 8 ve 10 rakamları veriliyor."
     },
     quellen: [
+      {
+        name: "PACRA: Ratingbericht Trans World Associates, Konsortialmitglied von SEA-ME-WE 6 (28.08.2026)",
+        url: "https://www.pacra.com/api/rating-report/MTYzMTI="
+      },
       {
         name: "SubCom und SEA-ME-WE 6 Konsortium: Contract in Force (21.02.2022)",
         url: "https://www.subcom.com/documents/2022/SEA-ME-WE_6_SubCom_CIF_21FEB2022.pdf"
@@ -1311,8 +1382,8 @@ window.NETZ_KABEL = [
       },
       { name: "Djibouti Telecom: SEA-ME-WE 6", url: "https://international.djiboutitelecom.dj/sea-me-we-6/" }
     ],
-    offen: ["status", "inBetrieb"],
-    geprueftAm: "2026-11-17"
+    offen: ["inBetrieb", "faserpaare"],
+    geprueftAm: "2026-11-30"
   },
   {
     id: "aae-1",
@@ -1508,7 +1579,7 @@ window.NETZ_KABEL = [
     ausserBetrieb: null,
     laengeKm: 15000,
     faserpaare: null,
-    kapazitaetTbit: 192,
+    kapazitaetTbit: 96,
     eigner: ["PEACE Cable International Network Co., Ltd."],
     konsortium: false,
     gebiet: "europa-asien",
@@ -1523,11 +1594,15 @@ window.NETZ_KABEL = [
     ],
     weitereOrte: 2,
     text: {
-      de: "PEACE ist ein privates Kabel der PEACE Cable International Network, einer Tochter der chinesischen Hengtong-Gruppe, und verbindet Pakistan und Kenia über Ägypten mit Frankreich. Die 15 000 km lange Strecke ging im Dezember 2022 in Betrieb, eine Verlängerung von Pakistan nach Singapur kam später hinzu.",
-      en: "PEACE is a private cable of PEACE Cable International Network, a subsidiary of the Chinese Hengtong Group, and connects Pakistan and Kenya with France via Egypt. The 15,000 km route went live in December 2022, and an extension from Pakistan to Singapore was added later.",
-      tr: "PEACE, Çinli Hengtong Grubu'nun iştiraki PEACE Cable International Network'e ait özel bir kablodur ve Pakistan ile Kenya'yı Mısır üzerinden Fransa'ya bağlar. 15.000 km uzunluğundaki hat Aralık 2022'de hizmete girdi, daha sonra Pakistan'dan Singapur'a bir uzatma eklendi."
+      de: "PEACE ist ein privates Kabel der PEACE Cable International Network, einer Tochter der chinesischen Hengtong-Gruppe, und verbindet Pakistan und Kenia über Ägypten mit Frankreich. Die 15 000 km lange Strecke ging im Dezember 2022 in Betrieb, eine Verlängerung von Pakistan nach Singapur kam später hinzu. Der Hauptstrang zwischen Pakistan und Ägypten wurde mit 96 Tbit/s angekündigt, der Abschnitt im Mittelmeer ist auf 192 Tbit/s ausgelegt.",
+      en: "PEACE is a private cable of PEACE Cable International Network, a subsidiary of the Chinese Hengtong Group, and connects Pakistan and Kenya with France via Egypt. The 15,000 km route went live in December 2022, and an extension from Pakistan to Singapore was added later. The main trunk between Pakistan and Egypt was announced with 96 Tbit/s; the Mediterranean section is designed for 192 Tbit/s.",
+      tr: "PEACE, Çinli Hengtong Grubu'nun iştiraki PEACE Cable International Network'e ait özel bir kablodur ve Pakistan ile Kenya'yı Mısır üzerinden Fransa'ya bağlar. 15.000 km uzunluğundaki hat Aralık 2022'de hizmete girdi, daha sonra Pakistan'dan Singapur'a bir uzatma eklendi. Pakistan ile Mısır arasındaki ana hat 96 Tbit/s olarak duyuruldu; Akdeniz bölümü 192 Tbit/s için tasarlanmıştır."
     },
     quellen: [
+      {
+        name: "Dawn: Pakistan's internet capacity to be increased by 96 Tb/s (17.04.2019)",
+        url: "https://www.dawn.com/news/1476691"
+      },
       {
         name: "Submarine Networks: PEACE",
         url: "https://www.submarinenetworks.com/en/systems/asia-europe-africa/peace"
@@ -1542,12 +1617,12 @@ window.NETZ_KABEL = [
       }
     ],
     offen: ["faserpaare", "weitereOrte"],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "flag-europe-asia",
     name: "FLAG Europe-Asia (FEA)",
-    status: "stillgelegt",
+    status: "betrieb",
     inBetrieb: "1997-11-22",
     ausserBetrieb: null,
     laengeKm: 28000,
@@ -1572,11 +1647,19 @@ window.NETZ_KABEL = [
     ],
     weitereOrte: 6,
     text: {
-      de: "FLAG Europe-Asia, ursprünglich Fibre-optic Link Around the Globe, ist ein 28 000 km langes Kabel zwischen Großbritannien und Japan, das am 22. November 1997 den kommerziellen Betrieb aufnahm. Die Fachseite Submarine Networks führt das System als stillgelegt, ohne ein Datum zu nennen.",
-      en: "FLAG Europe-Asia, originally Fibre-optic Link Around the Globe, is a 28,000 km cable between the United Kingdom and Japan that opened for commercial service on 22 November 1997. The trade site Submarine Networks lists the system as retired without giving a date.",
-      tr: "Başlangıçtaki adı Fibre-optic Link Around the Globe olan FLAG Europe-Asia, Birleşik Krallık ile Japonya arasında uzanan 28.000 km uzunluğunda bir kablodur ve 22 Kasım 1997'de ticari hizmete açılmıştır. Sektör sitesi Submarine Networks sistemi tarih vermeden hizmet dışı olarak listelemektedir."
+      de: "FLAG Europe-Asia, ursprünglich Fibre-optic Link Around the Globe, ist ein 28 000 km langes Kabel zwischen Großbritannien und Japan, das am 22. November 1997 den kommerziellen Betrieb aufnahm. FLAG nennt FEA im September 2025 weiterhin als eigenes System mit starker Präsenz im Nahen Osten. Die Landestation Fujairah hat FLAG nach eigenen Angaben stillgelegt und abgebaut; welche Abschnitte noch laufen, ist nicht belegt. Die Fachseite Submarine Networks führt das Kabel ohne Datum als stillgelegt.",
+      en: "FLAG Europe-Asia, originally Fibre-optic Link Around the Globe, is a 28,000 km cable between the United Kingdom and Japan that opened for commercial service on 22 November 1997. In September 2025 FLAG still named FEA as one of its own systems with a strong presence in the Middle East. According to FLAG, the Fujairah landing station has been decommissioned and dismantled; which sections are still in service has not been confirmed. The trade site Submarine Networks lists the cable as retired without a date.",
+      tr: "Başlangıçtaki adı Fibre-optic Link Around the Globe olan FLAG Europe-Asia, Birleşik Krallık ile Japonya arasında uzanan 28.000 km uzunluğunda bir kablodur ve 22 Kasım 1997'de ticari hizmete açılmıştır. FLAG, Eylül 2025'te FEA'yı Orta Doğu'da güçlü varlık gösterdiği kendi sistemleri arasında saymaya devam etti. FLAG'ın açıklamasına göre Fujairah karaya çıkış istasyonu hizmetten çıkarılıp söküldü; hangi bölümlerin hâlâ hizmette olduğu doğrulanmadı. Sektör sitesi Submarine Networks kabloyu tarih vermeden hizmet dışı olarak listeliyor."
     },
     quellen: [
+      {
+        name: "FLAG: Employee Spotlight, Stilllegung und Abbau der Landestation Fujairah (01.10.2025)",
+        url: "https://flagtel.com/employee-spotlight-virgilio-biron-bernie-san-pedro/"
+      },
+      {
+        name: "FLAG: FLAG drives global connectivity and growth with resilient digital infrastructure (03.09.2025)",
+        url: "https://flagtel.com/flag-drives-global-connectivity-and-growth-with-resilient-digital-infrastructure/"
+      },
       {
         name: "Submarine Networks: FLAG Europe-Asia (FEA)",
         url: "https://www.submarinenetworks.com/en/systems/asia-europe-africa/flag-fea"
@@ -1590,8 +1673,8 @@ window.NETZ_KABEL = [
         url: "https://www.submarinenetworks.com/en/systems/trans-pacific/echo/flag-acquires-one-fiber-pair-on-echo-subsea-cable"
       }
     ],
-    offen: ["status", "ausserBetrieb", "faserpaare", "kapazitaetTbit"],
-    geprueftAm: "2026-11-17"
+    offen: ["faserpaare", "kapazitaetTbit"],
+    geprueftAm: "2026-11-30"
   },
   {
     id: "seacom",
@@ -1601,7 +1684,7 @@ window.NETZ_KABEL = [
     ausserBetrieb: null,
     laengeKm: 17000,
     faserpaare: null,
-    kapazitaetTbit: 1.5,
+    kapazitaetTbit: 1.28,
     eigner: ["IPS", "Remgro", "Sanlam", "Convergence Partners"],
     konsortium: false,
     gebiet: "afrika",
@@ -1622,13 +1705,17 @@ window.NETZ_KABEL = [
     },
     quellen: [
       {
+        name: "SEACOM: Seacom Goes Live (23.07.2009)",
+        url: "https://rss.globenewswire.com/news-release/2009/07/23/1273090/0/en/Seacom-Goes-Live.html"
+      },
+      {
         name: "Submarine Networks: SEACOM",
         url: "https://www.submarinenetworks.com/en/systems/asia-europe-africa/seacom"
       },
       { name: "Djibouti Telecom: SEACOM", url: "https://international.djiboutitelecom.dj/seacom/" }
     ],
     offen: ["faserpaare", "weitereOrte"],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "eassy",
@@ -1638,7 +1725,7 @@ window.NETZ_KABEL = [
     ausserBetrieb: null,
     laengeKm: 10000,
     faserpaare: 2,
-    kapazitaetTbit: 36,
+    kapazitaetTbit: 3.84,
     eigner: ["WIOCC", "Bharti Airtel", "BT", "MTN Group", "Orange", "Telkom South Africa"],
     konsortium: true,
     gebiet: "afrika",
@@ -1655,11 +1742,15 @@ window.NETZ_KABEL = [
     ],
     weitereOrte: 0,
     text: {
-      de: "EASSy (Eastern Africa Submarine Cable System) ist ein 10 000 km langes Konsortialkabel entlang der Ostküste Afrikas mit neun Landestationen zwischen Südafrika und dem Sudan. Es ist seit Juli 2010 in Betrieb, hat zwei Faserpaare und wurde nach mehreren Aufrüstungen auf 36 Tbit/s ausgelegt.",
-      en: "EASSy (Eastern Africa Submarine Cable System) is a 10,000 km consortium cable along the east coast of Africa with nine landing stations between South Africa and Sudan. It has been in service since July 2010, has two fibre pairs and was upgraded in several steps to a design capacity of 36 Tbit/s.",
-      tr: "EASSy (Eastern Africa Submarine Cable System), Afrika'nın doğu kıyısı boyunca uzanan 10.000 km uzunluğunda bir konsorsiyum kablosudur ve Güney Afrika ile Sudan arasında dokuz karaya çıkış istasyonu vardır. Temmuz 2010'dan beri hizmettedir, iki fiber çifti vardır ve birkaç yükseltmenin ardından tasarım kapasitesi 36 Tbit/s'ye çıkarılmıştır."
+      de: "EASSy (Eastern Africa Submarine Cable System) ist ein 10 000 km langes Konsortialkabel entlang der Ostküste Afrikas mit neun Landestationen zwischen Südafrika und dem Sudan. Es ist seit Juli 2010 in Betrieb, hat zwei Faserpaare und war zum Start auf 3,84 Tbit/s ausgelegt; nach mehreren Aufrüstungen nennt der Kapazitätsinhaber WIOCC heute 10 Tbit/s.",
+      en: "EASSy (Eastern Africa Submarine Cable System) is a 10,000 km consortium cable along the east coast of Africa with nine landing stations between South Africa and Sudan. It has been in service since July 2010, has two fibre pairs and was designed for 3.84 Tbit/s at launch; after several upgrades the capacity holder WIOCC now states 10 Tbit/s.",
+      tr: "EASSy (Eastern Africa Submarine Cable System), Afrika'nın doğu kıyısı boyunca uzanan 10.000 km uzunluğunda bir konsorsiyum kablosudur ve Güney Afrika ile Sudan arasında dokuz karaya çıkış istasyonu vardır. Temmuz 2010'dan beri hizmettedir, iki fiber çifti vardır ve açılışta 3,84 Tbit/s için tasarlanmıştı; birkaç yükseltmenin ardından kapasite sahibi WIOCC bugün 10 Tbit/s belirtiyor."
     },
     quellen: [
+      {
+        name: "TechCentral: EASSy bandwidth arrives as capacity is trebled (05.08.2010)",
+        url: "https://techcentral.co.za/eassy-bandwidth-arrives-as-capacity-is-trebled/182645/"
+      },
       { name: "Djibouti Telecom: EASSy", url: "https://international.djiboutitelecom.dj/eassy/" },
       { name: "WIOCC: EASSy", url: "https://www.wiocc.net/eassy" },
       {
@@ -1668,7 +1759,7 @@ window.NETZ_KABEL = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "teams",
@@ -1678,7 +1769,7 @@ window.NETZ_KABEL = [
     ausserBetrieb: null,
     laengeKm: 5000,
     faserpaare: 2,
-    kapazitaetTbit: 5.6,
+    kapazitaetTbit: 0.64,
     eigner: ["TEAMS (Kenya) Ltd", "Etisalat"],
     konsortium: false,
     gebiet: "afrika",
@@ -1694,12 +1785,16 @@ window.NETZ_KABEL = [
     },
     quellen: [
       {
+        name: "Lightwave: East African Consortium signs $79 million subsea contract with Alcatel-Lucent (11.12.2007)",
+        url: "https://www.lightwaveonline.com/network-design/article/16672670/east-african-consortium-signs-79-million-subsea-contract-with-alcatel-lucent"
+      },
+      {
         name: "Submarine Networks: TEAMS",
         url: "https://www.submarinenetworks.com/en/systems/asia-europe-africa/teams"
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "dare1",
@@ -1770,7 +1865,7 @@ window.NETZ_KABEL = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "jupiter",
@@ -1817,8 +1912,8 @@ window.NETZ_KABEL = [
     inBetrieb: "2010-04-01",
     ausserBetrieb: null,
     laengeKm: 10000,
-    faserpaare: 8,
-    kapazitaetTbit: 7.68,
+    faserpaare: 5,
+    kapazitaetTbit: 4.8,
     eigner: ["Bharti Airtel", "Global Transit", "Google", "KDDI", "Telstra", "Singtel"],
     konsortium: true,
     gebiet: "pazifik",
@@ -1828,11 +1923,15 @@ window.NETZ_KABEL = [
     ],
     weitereOrte: 0,
     text: {
-      de: "Unity ist ein Transpazifikkabel zwischen Chikura in Japan und Los Angeles, das ein Konsortium aus sechs Unternehmen im Februar 2008 ankündigte. Es ist seit dem 1. April 2010 in Betrieb und auf bis zu 7,68 Tbit/s ausgelegt.",
-      en: "Unity is a trans-Pacific cable between Chikura in Japan and Los Angeles that a consortium of six companies announced in February 2008. It has been in service since 1 April 2010 and is designed for up to 7.68 Tbit/s.",
-      tr: "Unity, Japonya'daki Chikura ile Los Angeles arasında uzanan ve altı şirketten oluşan bir konsorsiyumun Şubat 2008'de duyurduğu Pasifik ötesi kablodur. 1 Nisan 2010'dan beri hizmettedir ve 7,68 Tbit/s'ye kadar kapasite için tasarlanmıştır."
+      de: "Unity ist ein Transpazifikkabel zwischen Chikura in Japan und Los Angeles, das ein Konsortium aus sechs Unternehmen im Februar 2008 ankündigte. Es ist seit dem 1. April 2010 in Betrieb und mit fünf Faserpaaren auf 4,8 Tbit/s ausgelegt; Platz ist für acht Faserpaare und 7,68 Tbit/s.",
+      en: "Unity is a trans-Pacific cable between Chikura in Japan and Los Angeles that a consortium of six companies announced in February 2008. It has been in service since 1 April 2010 and with five fibre pairs is designed for 4.8 Tbit/s; there is room for eight fibre pairs and 7.68 Tbit/s.",
+      tr: "Unity, Japonya'daki Chikura ile Los Angeles arasında uzanan ve altı şirketten oluşan bir konsorsiyumun Şubat 2008'de duyurduğu Pasifik ötesi kablodur. 1 Nisan 2010'dan beri hizmettedir ve beş fiber çiftiyle 4,8 Tbit/s için tasarlanmıştır; sekiz fiber çifti ve 7,68 Tbit/s için yer vardır."
     },
     quellen: [
+      {
+        name: "KDDI: Unity Cable System Completed (01.04.2010)",
+        url: "https://www.kddi.com/english/corporate/news_release/2010/0401/"
+      },
       {
         name: "Google: Global Consortium to Construct New Cable System Linking US and Japan (26.02.2008)",
         url: "https://googlepress.blogspot.com/2008/02/global-consortium-to-construct-new_26.html"
@@ -1843,13 +1942,13 @@ window.NETZ_KABEL = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "curie",
     name: "Curie",
     status: "betrieb",
-    inBetrieb: "2019-11-15",
+    inBetrieb: "2020",
     ausserBetrieb: null,
     laengeKm: 10500,
     faserpaare: 4,
@@ -1864,9 +1963,9 @@ window.NETZ_KABEL = [
     ],
     weitereOrte: 0,
     text: {
-      de: "Curie ist ein privates Kabel von Google, das die USA mit Chile verbindet und einen Abzweig nach Panama hat. Es ist 10 500 km lang, hat vier Faserpaare mit je 18 Tbit/s und ist seit November 2019 betriebsbereit.",
-      en: "Curie is a private Google cable that connects the United States with Chile and has a branch to Panama. It is 10,500 km long, has four fibre pairs of 18 Tbit/s each and has been ready for service since November 2019.",
-      tr: "Curie, Google'a ait özel bir kablodur, ABD'yi Şili'ye bağlar ve Panama'ya bir kolu vardır. 10.500 km uzunluğundadır, her biri 18 Tbit/s olan dört fiber çifti vardır ve Kasım 2019'dan beri hizmete hazırdır."
+      de: "Curie ist ein privates Kabel von Google, das die USA mit Chile verbindet und einen Abzweig nach Panama hat. Es ist 10 500 km lang, hat vier Faserpaare mit je 18 Tbit/s Im November 2019 war es fertig verlegt und getestet, Daten sollte es laut Google ab dem zweiten Quartal 2020 übertragen.",
+      en: "Curie is a private Google cable that connects the United States with Chile and has a branch to Panama. It is 10,500 km long, has four fibre pairs of 18 Tbit/s each It was fully installed and tested in November 2019, and according to Google it was due to start carrying data in the second quarter of 2020.",
+      tr: "Curie, Google'a ait özel bir kablodur, ABD'yi Şili'ye bağlar ve Panama'ya bir kolu vardır. 10.500 km uzunluğundadır, her biri 18 Tbit/s olan dört fiber çifti vardır Kasım 2019'da döşenip test edilmişti; Google'a göre 2020'nin ikinci çeyreğinde veri taşımaya başlaması bekleniyordu."
     },
     quellen: [
       {
@@ -1879,7 +1978,7 @@ window.NETZ_KABEL = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "southern-cross-next",
@@ -1925,7 +2024,7 @@ window.NETZ_KABEL = [
     ausserBetrieb: null,
     laengeKm: 15000,
     faserpaare: null,
-    kapazitaetTbit: 30,
+    kapazitaetTbit: 43,
     eigner: ["BW Digital"],
     konsortium: false,
     gebiet: "pazifik",
@@ -1943,12 +2042,16 @@ window.NETZ_KABEL = [
     },
     quellen: [
       {
+        name: "Lightwave: Hawaiki Submarine Cable system ready for service (23.07.2018)",
+        url: "https://www.lightwaveonline.com/network-design/high-speed-networks/article/16676031/hawaiki-submarine-cable-system-ready-for-service"
+      },
+      {
         name: "Submarine Networks: Hawaiki",
         url: "https://www.submarinenetworks.com/en/systems/australia-usa/hawaiki-cable"
       }
     ],
     offen: ["faserpaare"],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "topaz",
@@ -1991,7 +2094,7 @@ window.NETZ_KABEL = [
     id: "echo",
     name: "Echo",
     status: "betrieb",
-    inBetrieb: null,
+    inBetrieb: "2025-10-28",
     ausserBetrieb: null,
     laengeKm: 16206,
     faserpaare: 12,
@@ -2008,11 +2111,19 @@ window.NETZ_KABEL = [
     ],
     weitereOrte: 1,
     text: {
-      de: "Echo soll Eureka in Kalifornien über Guam und Indonesien mit Singapur verbinden, die Hauptstrecke ist 16 206 km lang und hat zwölf Faserpaare. In Betrieb ist bisher der Abschnitt zwischen Guam und Kalifornien, in Singapur wurde das Kabel 2026 angelandet.",
-      en: "Echo is to connect Eureka in California with Singapore via Guam and Indonesia, and its main trunk is 16,206 km long with twelve fibre pairs. So far the section between Guam and California is in operation, and the cable landed in Singapore in 2026.",
-      tr: "Echo, Kaliforniya'daki Eureka'yı Guam ve Endonezya üzerinden Singapur'a bağlayacaktır, ana hat 16.206 km uzunluğundadır ve on iki fiber çifti vardır. Şimdiye kadar Guam ile Kaliforniya arasındaki bölüm hizmettedir, kablo 2026'da Singapur'da karaya çıkarılmıştır."
+      de: "Echo soll Eureka in Kalifornien über Guam und Indonesien mit Singapur verbinden, die Hauptstrecke ist 16 206 km lang und hat zwölf Faserpaare. Den kommerziellen Betrieb ab dem 28. Oktober 2025 hat der Lizenznehmer der US-Behörde FCC gemeldet; in Betrieb ist bisher der Abschnitt zwischen Guam und Kalifornien, in Singapur wurde das Kabel 2026 angelandet.",
+      en: "Echo is to connect Eureka in California with Singapore via Guam and Indonesia, and its main trunk is 16,206 km long with twelve fibre pairs. The licensee notified the US regulator FCC that commercial service began on 28 October 2025; so far the section between Guam and California is in operation, and the cable landed in Singapore in 2026.",
+      tr: "Echo, Kaliforniya'daki Eureka'yı Guam ve Endonezya üzerinden Singapur'a bağlayacaktır, ana hat 16.206 km uzunluğundadır ve on iki fiber çifti vardır. Lisans sahibi, ticari hizmetin 28 Ekim 2025'te başladığını ABD düzenleyicisi FCC'ye bildirdi; şimdiye kadar Guam ile Kaliforniya arasındaki bölüm hizmettedir, kablo 2026'da Singapur'da karaya çıkarılmıştır."
     },
     quellen: [
+      {
+        name: "FCC: Echo In-Service Notice, Akte SCL-LIC-20210329-00020 (26.11.2025)",
+        url: "https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/0ac95e481badb610b2252062f54bcb1e"
+      },
+      {
+        name: "W.Media: Echo subsea cable lands in Singapore bypassing South China Sea (06.08.2026, Fachpresse)",
+        url: "https://w.media/echo-subsea-cable-lands-in-singapore-bypassing-south-china-sea/"
+      },
       {
         name: "Google Cloud: Introducing the Echo subsea cable",
         url: "https://cloud.google.com/blog/products/infrastructure/introducing-the-echo-subsea-cable?hl=en"
@@ -2026,8 +2137,8 @@ window.NETZ_KABEL = [
         url: "https://www.submarinenetworks.com/en/systems/trans-pacific/echo/echo-cable-system-overview"
       }
     ],
-    offen: ["status", "inBetrieb"],
-    geprueftAm: "2026-11-17"
+    offen: [],
+    geprueftAm: "2026-11-30"
   },
   {
     id: "bifrost",
@@ -2237,7 +2348,7 @@ window.NETZ_KABEL = [
     ausserBetrieb: null,
     laengeKm: 12000,
     faserpaare: 12,
-    kapazitaetTbit: 211,
+    kapazitaetTbit: 190,
     eigner: ["Google", "Meta", "NTT", "Chunghwa Telecom", "PLDT"],
     konsortium: true,
     gebiet: "asien",
@@ -2259,6 +2370,10 @@ window.NETZ_KABEL = [
     },
     quellen: [
       {
+        name: "Meta Engineering: Apricot subsea cable (15.08.2021)",
+        url: "https://engineering.fb.com/2021/08/15/connectivity/apricot-subsea-cable/"
+      },
+      {
         name: "Google Cloud: Announcing Apricot, a new subsea cable connecting Singapore to Japan (16.08.2021)",
         url: "https://cloud.google.com/blog/products/infrastructure/new-apricot-subsea-cable-brings-more-connectivity-to-asia"
       },
@@ -2268,7 +2383,7 @@ window.NETZ_KABEL = [
       }
     ],
     offen: ["inBetrieb"],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "indigo-west",
@@ -2314,7 +2429,7 @@ window.NETZ_KABEL = [
     ausserBetrieb: null,
     laengeKm: 4600,
     faserpaare: 4,
-    kapazitaetTbit: 60,
+    kapazitaetTbit: 40,
     eigner: ["Vocus"],
     konsortium: false,
     gebiet: "indik",
@@ -2326,11 +2441,15 @@ window.NETZ_KABEL = [
     ],
     weitereOrte: 0,
     text: {
-      de: "Das Australia-Singapore Cable ist ein 4 600 km langes Kabel zwischen Perth und Singapur mit Anschlüssen zur Weihnachtsinsel und nach Indonesien. Es wurde von Vocus gebaut, ist seit September 2018 in Betrieb und hat vier Faserpaare mit einer Kapazität von bis zu 60 Tbit/s.",
-      en: "The Australia-Singapore Cable is a 4,600 km cable between Perth and Singapore with connections to Christmas Island and Indonesia. It was built by Vocus, has been in service since September 2018 and has four fibre pairs with a capacity of up to 60 Tbit/s.",
-      tr: "Australia-Singapore Cable, Perth ile Singapur arasında uzanan, Christmas Adası ve Endonezya'ya bağlantıları bulunan 4.600 km uzunluğunda bir kablodur. Vocus tarafından inşa edilmiştir, Eylül 2018'den beri hizmettedir ve 60 Tbit/s'ye kadar kapasiteli dört fiber çifti vardır."
+      de: "Das Australia-Singapore Cable ist ein 4 600 km langes Kabel zwischen Perth und Singapur mit Anschlüssen zur Weihnachtsinsel und nach Indonesien. Es wurde von Vocus gebaut, ist seit September 2018 in Betrieb und hat vier Faserpaare; ausgelegt war es zum Start auf 40 Tbit/s, heute nennt Vocus bis zu 60 Tbit/s.",
+      en: "The Australia-Singapore Cable is a 4,600 km cable between Perth and Singapore with connections to Christmas Island and Indonesia. It was built by Vocus, has been in service since September 2018 and has four fibre pairs; it was designed for 40 Tbit/s at launch, and Vocus now states up to 60 Tbit/s.",
+      tr: "Australia-Singapore Cable, Perth ile Singapur arasında uzanan, Christmas Adası ve Endonezya'ya bağlantıları bulunan 4.600 km uzunluğunda bir kablodur. Vocus tarafından inşa edilmiştir, Eylül 2018'den beri hizmettedir ve dört fiber çifti vardır; açılışta 40 Tbit/s için tasarlanmıştı, Vocus bugün 60 Tbit/s'ye kadar kapasite belirtiyor."
     },
     quellen: [
+      {
+        name: "Lightwave: Australia Singapore Cable ready for service this month: Vocus (04.09.2018)",
+        url: "https://lightwaveonline.com/network-design/high-speed-networks/article/16675806/australia-singapore-cable-ready-for-service-this-month-vocus"
+      },
       {
         name: "Vocus: Australia Singapore Cable",
         url: "https://www.vocus.com.au/our-network/australia-singapore-cable"
@@ -2341,6 +2460,79 @@ window.NETZ_KABEL = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
+  },
+  {
+    id: "globalconnect-bornholm",
+    name: "GlobalConnect Bornholm–Sassnitz",
+    status: "betrieb",
+    inBetrieb: "2024",
+    ausserBetrieb: null,
+    laengeKm: null,
+    faserpaare: 96,
+    kapazitaetTbit: 3052,
+    eigner: ["GlobalConnect"],
+    konsortium: false,
+    gebiet: "nord-ostsee",
+    orte: [
+      { name: "Rønne", land: "DK", lat: 55.1, lon: 14.7 },
+      { name: "Sassnitz", land: "DE", lat: 54.51, lon: 13.64 }
+    ],
+    weitereOrte: 0,
+    text: {
+      de: "Das Seekabel von GlobalConnect verbindet Rønne auf Bornholm mit Sassnitz auf Rügen. Es ist Teil einer 2.600 km langen Glasfaserverbindung von Nordschweden nach Berlin, die im März 2024 fertig wurde. Für die Anlandung in Deutschland mussten mehr als 200 Bomben aus dem Zweiten Weltkrieg geräumt werden. Faserpaare und Kapazität nennt GlobalConnect für das ganze Kabel.",
+      en: "GlobalConnect's subsea cable connects Rønne on Bornholm with Sassnitz on Rügen. It is part of a 2,600 km fibre route from northern Sweden to Berlin that was completed in March 2024. More than 200 bombs from the Second World War had to be cleared for the landing in Germany. GlobalConnect states the fibre pairs and capacity for the whole cable.",
+      tr: "GlobalConnect'in denizaltı kablosu Bornholm'deki Rønne'yi Rügen'deki Sassnitz'e bağlar. Mart 2024'te tamamlanan, Kuzey İsveç'ten Berlin'e uzanan 2.600 km'lik fiber hattın parçasıdır. Almanya'daki karaya çıkış için İkinci Dünya Savaşı'ndan kalma 200'den fazla bomba temizlenmek zorunda kalındı. GlobalConnect fiber çifti sayısını ve kapasiteyi kablonun tamamı için verir."
+    },
+    quellen: [
+      {
+        name: "GlobalConnect: GlobalConnect completes largest Nordic digital infrastructure project in a decade (15.03.2024)",
+        url: "https://www.mynewsdesk.com/globalconnect/pressreleases/globalconnect-completes-largest-nordic-digital-infrastructure-project-in-a-decade-3310786"
+      },
+      {
+        name: "BSH: CONTIS, Datenkabel in der deutschen AWZ (Abfrage 30.11.2026)",
+        url: "https://gdi.bsh.de/mapservice_gs/CONTIS_Facilities/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=CONTIS_Facilities:Data_Cables&outputFormat=application/json&srsName=EPSG:4326"
+      }
+    ],
+    offen: ["laengeKm"],
+    geprueftAm: "2026-11-30"
+  },
+  {
+    id: "ioema",
+    name: "IOEMA",
+    status: "geplant",
+    inBetrieb: null,
+    ausserBetrieb: null,
+    laengeKm: 1400,
+    faserpaare: 48,
+    kapazitaetTbit: 1300,
+    eigner: ["IOEMA Fibre"],
+    konsortium: false,
+    gebiet: "nord-ostsee",
+    orte: [
+      { name: "Dumpton Gap", land: "GB", lat: 51.36, lon: 1.44 },
+      { name: "Eemshaven", land: "NL", lat: 53.45, lon: 6.83 },
+      { name: "Wilhelmshaven", land: "DE", lat: 53.52, lon: 8.13 },
+      { name: "Blaabjerg", land: "DK", lat: 55.75, lon: 8.24 },
+      { name: "Kristiansand", land: "NO", lat: 58.15, lon: 8.0 }
+    ],
+    weitereOrte: 0,
+    text: {
+      de: "IOEMA soll Dumpton Gap in England mit Kristiansand in Norwegen verbinden, mit Abzweigen nach Eemshaven in den Niederlanden, nach Wilhelmshaven und nach Blaabjerg in Dänemark. In Deutschland sind EWE TEL und Relined Fiber Network die Partner an Land. Die Pressemitteilung von 2024 nannte 2027 als Ziel; der genaue Anlandeort bei Wilhelmshaven ist nicht veröffentlicht.",
+      en: "IOEMA is to connect Dumpton Gap in England with Kristiansand in Norway, with branches to Eemshaven in the Netherlands, Wilhelmshaven and Blaabjerg in Denmark. In Germany, EWE TEL and Relined Fiber Network are the landing partners. The 2024 press release named 2027 as the target; the exact landing site near Wilhelmshaven has not been published.",
+      tr: "IOEMA, İngiltere'deki Dumpton Gap'i Norveç'teki Kristiansand'a bağlayacak; Hollanda'daki Eemshaven'e, Wilhelmshaven'e ve Danimarka'daki Blaabjerg'e kolları olacak. Almanya'daki karaya çıkış ortakları EWE TEL ve Relined Fiber Network'tür. 2024 basın bülteni hedef olarak 2027'yi verdi; Wilhelmshaven yakınındaki kesin karaya çıkış yeri açıklanmadı."
+    },
+    quellen: [
+      {
+        name: "IOEMA Fibre: The IOEMA Project, Pressemitteilung (29.05.2024)",
+        url: "https://ecp.nl/wp-content/uploads/2024/05/IOEMA-Press-Release-29_05_24.pdf"
+      },
+      {
+        name: "IOEMA Fibre: Pressemitteilung (26.09.2024)",
+        url: "https://ecp.nl/wp-content/uploads/2024/09/IOEMA-Press-Release-26-09-24.pdf"
+      }
+    ],
+    offen: ["inBetrieb"],
+    geprueftAm: "2026-11-30"
   }
 ];

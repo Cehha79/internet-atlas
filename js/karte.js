@@ -410,20 +410,48 @@ window.Karte = (() => {
         treffer.push({ art: "marke", id: marke.id, name: marke.name, x, y, r: g + 5 });
       }
 
-      // Beschriftungen mit dunklem Grund, damit sie auf Linien lesbar bleiben.
+      // Beschriftungen mit dunklem Grund, damit sie auf Linien lesbar bleiben. Liegen Orte dicht beieinander,
+      // rückt ein Schild nach oben oder unten aus und bekommt eine kurze Linie zu seinem Punkt.
       stift.font = "600 13px " + farbe("--schrift");
       stift.textBaseline = "middle";
+      const belegt = [];
+      const frei = (k) => k.l >= RAND && k.r <= breite - RAND && k.o >= 0 && k.u <= hoehe
+        && belegt.every(a => k.r < a.l || k.l > a.r || k.u < a.o || k.o > a.u);
       for (const b of beschriften) {
         const w = stift.measureText(b.text).width;
-        const links = b.x + 14 + w > breite - RAND ? b.x - 14 - w : b.x + 14;
+        const rechtsZuerst = b.x + 14 + w <= breite - RAND;
+        const seiten = rechtsZuerst ? [1, -1] : [-1, 1];
+        let platz = null;
+        for (const dy of [0, -28, 28, -56, 56]) {
+          for (const seite of seiten) {
+            const links = seite > 0 ? b.x + 14 : b.x - 14 - w;
+            const k = { l: links - 7, r: links + w + 7, o: b.y + dy - 12, u: b.y + dy + 12, links, y: b.y + dy };
+            if (frei(k)) { platz = k; break; }
+          }
+          if (platz) break;
+        }
+        if (!platz) {
+          const links = rechtsZuerst ? b.x + 14 : b.x - 14 - w;
+          platz = { l: links - 7, r: links + w + 7, o: b.y - 12, u: b.y + 12, links, y: b.y };
+        }
+        belegt.push(platz);
+        if (platz.y !== b.y) {
+          stift.strokeStyle = f.text;
+          stift.globalAlpha = 0.6;
+          stift.lineWidth = 1;
+          stift.beginPath();
+          stift.moveTo(b.x, b.y);
+          stift.lineTo(platz.links > b.x ? platz.l : platz.r, platz.y);
+          stift.stroke();
+        }
         stift.fillStyle = f.aussen;
         stift.globalAlpha = 0.9;
         stift.beginPath();
-        stift.roundRect(links - 7, b.y - 12, w + 14, 24, 8);
+        stift.roundRect(platz.l, platz.o, w + 14, 24, 8);
         stift.fill();
         stift.globalAlpha = 1;
         stift.fillStyle = f.text;
-        stift.fillText(b.text, links, b.y);
+        stift.fillText(b.text, platz.links, platz.y);
       }
     }
 
