@@ -4,7 +4,7 @@
 (() => {
   "use strict";
 
-  const { T, L, el, tafel } = window.Rahmen;
+  const { T, L, el } = window.Rahmen;
   const H = window.Hilfen;
   const Klang = window.Klang;
   const kabel = window.NETZ_KABEL || [];
@@ -16,6 +16,9 @@
   const statusText = { betrieb: () => T("karte.betrieb"), geplant: () => T("karte.geplant"), stillgelegt: () => T("karte.stillgelegt") };
   const feldText = { inBetrieb: () => T("feld.inBetrieb"), ausserBetrieb: () => T("feld.ausserBetrieb"), laengeKm: () => T("feld.laengeKm"), faserpaare: () => T("feld.faserpaare"), kapazitaetTbit: () => T("feld.kapazitaetTbit"), eigner: () => T("feld.eigner"), orte: () => T("feld.orte"), weitereOrte: () => T("feld.weitereOrte"), status: () => T("feld.status") };
   const nachKennung = new Map(kabel.map(k => [k.id, k]));
+  // Jedes Meeresgebiet hat dieselbe Farbe wie im Lichtnetz der Startseite.
+  const GEBIETSFARBE = { atlantik: "--blau", pazifik: "--violett", mittelmeer: "--orange", "europa-asien": "--gelb", afrika: "--tuerkis", indik: "--pink", asien: "--rot", "nord-ostsee": "--gruen", arktis: "--tinte" };
+  const farbeVon = gebiet => "var(" + (GEBIETSFARBE[gebiet] || "--tinte") + ")";
   const ausAdresse = () => decodeURIComponent(window.location.hash.slice(1));
   let aktiv = nachKennung.has(ausAdresse()) ? ausAdresse() : kabel[0].id;
   let frage = "";
@@ -38,12 +41,16 @@
       const gruppe = kabel.filter(k => k.gebiet === gebiet && passt(k)).sort((a, b) => a.name.localeCompare(b.name));
       if (!gruppe.length) continue;
       sichtbar += gruppe.length;
-      teile.push(el("h3", "verz-gruppe", gebietText[gebiet]()));
+      const kopf = el("h3", "verz-gruppe");
+      kopf.style.setProperty("--f", farbeVon(gebiet));
+      kopf.append(el("i"), document.createTextNode(gebietText[gebiet]()), el("em", "", String(gruppe.length)));
+      teile.push(kopf);
       const reihe = el("ul", "verz-liste");
       for (const k of gruppe) {
         const punkt = el("li");
         const knopf = el("button", "verz-eintrag" + (k.status !== "betrieb" ? " " + k.status : ""));
         knopf.type = "button";
+        knopf.style.setProperty("--f", farbeVon(k.gebiet));
         knopf.setAttribute("aria-pressed", String(k.id === aktiv));
         knopf.append(H.eigenname("b", k.name), el("small", "", (k.inBetrieb ? String(k.inBetrieb).slice(0, 4) : "–") + (k.status !== "betrieb" ? " · " + statusText[k.status]() : "")));
         knopf.addEventListener("click", () => waehlen(k.id, true));
@@ -62,18 +69,39 @@
     return text;
   }
 
+  // Profil: Kopf mit Name, Meer und Zustand, vier Kennzahlen, der Verlauf auf der Karte, dann Stammdaten,
+  // Anlandeorte und Quellen als eigene Abschnitte.
   function profilBauen() {
     const k = nachKennung.get(aktiv);
-    const kopf = el("div", "profil-kopf");
-    const marke = el("span", "profil-status " + k.status, statusText[k.status]());
-    kopf.append(H.eigenname("h3", k.name), marke);
+    profilPlatz.style.setProperty("--f", farbeVon(k.gebiet));
+    const abschnitt = (titel, zusatz, ...inhalt) => {
+      const block = el("section", "profil-teil");
+      const kopf = el("h3", "", titel);
+      if (zusatz) kopf.append(el("small", "", zusatz));
+      block.append(kopf, ...inhalt);
+      return block;
+    };
 
-    const stamm = H.zahlen([
-      { wert: wertOderOffen(k, "inBetrieb", H.datumText(k.inBetrieb)), name: T("kab.inBetrieb") },
-      { wert: wertOderOffen(k, "laengeKm", H.zahlText(k.laengeKm) + " " + T("kab.km")), name: T("kab.laenge") },
-      { wert: k.faserpaare === null ? "–" : H.zahlText(k.faserpaare), name: T("kab.faserpaare") },
-      { wert: k.kapazitaetTbit === null ? "–" : H.zahlText(k.kapazitaetTbit, 1) + " " + T("kab.tbit"), name: T("kab.kapazitaet") }
-    ]);
+    const kopf = el("header", "profil-kopf");
+    const schilder = el("div", "reihe");
+    const meer = el("span", "schild");
+    meer.append(el("i"), document.createTextNode(gebietText[k.gebiet] ? gebietText[k.gebiet]() : k.gebiet));
+    schilder.append(meer, el("span", "schild leise", statusText[k.status]()));
+    const imAtlas = el("a", "knopf klein", T("kab.zurKarte") + " →");
+    imAtlas.href = "atlas.html#karte=" + encodeURIComponent(k.id);
+    kopf.append(H.eigenname("h2", k.name), schilder, el("p", "profil-text", L(k.text)), imAtlas);
+
+    const zahlen = el("div", "kennzahlen");
+    for (const [wert, name] of [
+      [wertOderOffen(k, "inBetrieb", String(k.inBetrieb || "").slice(0, 4)), T("kab.inBetrieb")],
+      [wertOderOffen(k, "laengeKm", H.zahlText(k.laengeKm)), T("kab.laenge") + " · " + T("kab.km")],
+      [k.faserpaare === null ? "–" : H.zahlText(k.faserpaare), T("kab.faserpaare")],
+      [k.kapazitaetTbit === null ? "–" : H.zahlText(k.kapazitaetTbit, 1), T("kab.kapazitaet") + " · " + T("kab.tbit")]
+    ]) {
+      const feld = el("div", "kennzahl");
+      feld.append(el("b", "", wert), el("span", "", name));
+      zahlen.append(feld);
+    }
 
     const angaben = el("dl", "profil-angaben");
     const zeile = (name, knoten) => {
@@ -81,7 +109,7 @@
       wert.append(knoten);
       angaben.append(el("dt", "", name), wert);
     };
-    zeile(T("kab.gebiet"), gebietText[k.gebiet] ? gebietText[k.gebiet]() : k.gebiet);
+    if (k.inBetrieb) zeile(T("kab.inBetrieb"), H.datumText(k.inBetrieb));
     if (k.ausserBetrieb) zeile(T("kab.ausserBetrieb"), H.datumText(k.ausserBetrieb));
     const eigner = el("span");
     eigner.lang = "en";
@@ -89,26 +117,26 @@
     zeile(T("kab.eigner"), eigner);
     if (k.konsortium) zeile("", T("kab.konsortium"));
     zeile(T("allg.geprueft"), H.datumText(k.geprueftAm));
-
-    const orte = H.tabelle("orte", [T("kab.ort"), T("kab.land")], k.orte.map(o => ({ zellen: [H.eigenname("span", o.name), landName(o.land)] })));
-    const ortTeile = [el("h4", "", T("kab.orte") + " (" + (k.orte.length + (k.weitereOrte || 0)) + ")"), orte];
-    if (k.weitereOrte) ortTeile.push(el("p", "profil-notiz", "+ " + k.weitereOrte + " " + T("kab.weitereOrte")));
-    ortTeile.push(el("p", "profil-notiz", T("kab.ortHinweis")));
-
-    const teile = [kopf, el("p", "profil-text", L(k.text)), stamm, angaben];
+    const stammdaten = [angaben];
     if ((k.offen || []).length) {
       const namen = [...new Set(k.offen.map(feld => (feldText[feld] ? feldText[feld]() : T("feld.sonst"))))];
-      teile.push(el("p", "profil-offen", T("kab.offen") + ": " + namen.join(", ")));
+      stammdaten.push(el("p", "hinweis", T("kab.offen") + ": " + namen.join(", ")));
     }
+
+    const orte = H.tabelle("orte", [T("kab.ort"), T("kab.land")], k.orte.map(o => ({ zellen: [H.eigenname("span", o.name), landName(o.land)] })));
+    const ortTeile = [orte];
+    if (k.weitereOrte) ortTeile.push(el("p", "notiz", "+ " + k.weitereOrte + " " + T("kab.weitereOrte")));
+    ortTeile.push(el("p", "notiz", T("kab.ortHinweis")));
+
     const kartenPlatz = el("div", "profil-karte");
-    const abschnittOrte = el("div", "profil-abschnitt");
-    abschnittOrte.append(...ortTeile);
-    const abschnittQuellen = el("div", "profil-abschnitt");
-    abschnittQuellen.append(el("h4", "", T("allg.quellen")), H.quellenliste(k.quellen));
-    const imAtlas = el("a", "knopf", T("kab.zurKarte"));
-    imAtlas.href = "atlas.html#karte=" + encodeURIComponent(k.id);
-    teile.push(kartenPlatz, abschnittOrte, abschnittQuellen, imAtlas);
-    profilPlatz.replaceChildren(...teile);
+    profilPlatz.replaceChildren(
+      kopf,
+      zahlen,
+      abschnitt(T("kab.verlauf"), T("allg.schematisch"), kartenPlatz),
+      abschnitt(T("kab.stammdaten"), "", ...stammdaten),
+      abschnitt(T("kab.orte"), String(k.orte.length + (k.weitereOrte || 0)), ...ortTeile),
+      abschnitt(T("allg.quellen"), String(k.quellen.length), H.quellenliste(k.quellen))
+    );
 
     const karte = window.Karte.bauen(kartenPlatz, {
       kabel,
@@ -136,11 +164,12 @@
   }
 
   function bauen() {
-    const verzeichnis = tafel(T("kab.verzeichnis"));
-    zaehler = el("small");
-    verzeichnis.querySelector("h2").append(zaehler);
-    const suche = el("div", "eingabe verz-suche");
-    const feld = el("input");
+    const verzeichnis = el("aside", "verzeichnis-tafel");
+    verzeichnis.setAttribute("aria-label", T("kab.verzeichnis"));
+    zaehler = el("small", "zahl");
+    const kopf = el("div", "verz-kopf");
+    kopf.append(el("p", "etikett", T("kab.verzeichnis")), zaehler);
+    const feld = el("input", "feld");
     feld.type = "search";
     feld.autocomplete = "off";
     feld.placeholder = T("kab.suchfeld");
@@ -150,16 +179,14 @@
       frage = feld.value.trim();
       listeBauen();
     });
-    suche.append(feld);
     liste = el("div", "verzeichnis");
-    verzeichnis.append(suche, liste);
+    verzeichnis.append(kopf, feld, liste);
 
-    const profil = tafel(T("kab.profil"), T("allg.schematisch"));
-    profilPlatz = el("div", "profil");
-    profil.append(profilPlatz);
+    profilPlatz = el("article", "profil");
+    profilPlatz.setAttribute("aria-label", T("kab.profil"));
 
     const huelle = el("div", "zweispalter");
-    huelle.append(verzeichnis, profil);
+    huelle.append(verzeichnis, profilPlatz);
     ziel.replaceChildren(huelle);
     listeBauen();
     profilBauen();

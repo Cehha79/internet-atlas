@@ -1,4 +1,4 @@
-// Karte: zeichnet die flache Weltkarte in flächentreuer Projektion (Equal Earth) auf eine Leinwand,
+// Karte: zeichnet die flache, rechteckige Weltkarte (Projektion Miller) auf eine Leinwand,
 // mit Landflächen, schematischen Kabelverläufen, Anlandeorten, Knoten und frei setzbaren Marken.
 // Die Kabelverläufe folgen dem Netz aus daten/seewege.js; sie zeigen nicht die echte Lage der Kabel.
 // Braucht js/rahmen.js, daten/land.js und daten/seewege.js.
@@ -11,23 +11,19 @@ window.Karte = (() => {
   const BOGEN = Math.PI / 180;
   const ERDRADIUS = 6371;
 
-  // ---------- Projektion Equal Earth ----------
-  const A1 = 1.340264;
-  const A2 = -0.081106;
-  const A3 = 0.000893;
-  const A4 = 0.003796;
-  const M = Math.sqrt(3) / 2;
-
+  // ---------- Projektion Miller ----------
+  // Eine flache, rechteckige Weltkarte, wie man sie aus Atlanten kennt. Gezeigt wird die Welt von 58° Süd bis
+  // 80° Nord: Weiter im Süden und Norden liegen keine Anlandeorte. Die Größe der Länder ist zu den Polen hin
+  // übertrieben; Entfernungen rechnet die Seite immer auf der Kugel.
+  const SUED = -58;
+  const NORD = 80;
+  const miller = lat => 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * BOGEN));
+  const MITTE = (miller(NORD) + miller(SUED)) / 2;
   function projizieren(lon, lat) {
-    const t = Math.asin(M * Math.sin(lat * BOGEN));
-    const t2 = t * t;
-    const t6 = t2 * t2 * t2;
-    const x = lon * BOGEN * Math.cos(t) / (M * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2)));
-    const y = t * (A1 + A2 * t2 + t6 * (A3 + A4 * t2));
-    return [x, y];
+    return [lon * BOGEN, miller(Math.max(SUED - 4, Math.min(NORD + 4, lat))) - MITTE];
   }
-  const WELTBREITE = 2 * projizieren(180, 0)[0];
-  const WELTHOEHE = 2 * projizieren(0, 90)[1];
+  const WELTBREITE = 2 * Math.PI;
+  const WELTHOEHE = miller(NORD) - miller(SUED);
 
   // ---------- Rechnen auf der Kugel ----------
   // Entfernung zweier Punkte [Breite, Länge] in Kilometern.
@@ -164,10 +160,11 @@ window.Karte = (() => {
   // Baut eine Karte in den Knoten „ziel“. einstellungen:
   //   kabel, knoten, marken: Listen der Einträge; orteZeigen: Anlandeorte einzeichnen;
   //   auswahl: { art, id } oder null; beiWahl(art, id): Rückruf bei Klick; hoch: Verhältnis Höhe zu Breite;
-  //   legende: eigene Zeichenerklärung als Liste aus { form, farbe, text } für die Marken.
+  //   legende: eigene Zeichenerklärung als Liste aus { form, farbe, text } für die Marken;
+  //   wege: true zeichnet die tatsächliche Lage der Kabel in Europa (daten/kabelwege.js) unter die schematischen Verläufe.
   // Eine Marke ist { id, lat, lon, farbe, name, form: "kreis" | "raute" | "ring", groesse }.
   function bauen(ziel, einstellungen) {
-    const stand = Object.assign({ kabel: [], knoten: [], marken: [], orteZeigen: true, auswahl: null, beiWahl: null, hoch: WELTHOEHE / WELTBREITE, legende: [] }, einstellungen);
+    const stand = Object.assign({ kabel: [], knoten: [], marken: [], orteZeigen: true, auswahl: null, beiWahl: null, hoch: WELTHOEHE / WELTBREITE, legende: [], wege: false }, einstellungen);
     const huelle = el("div", "karte");
     const leinwand = el("canvas");
     leinwand.tabIndex = 0;
@@ -183,7 +180,9 @@ window.Karte = (() => {
     let orte = [];
     let treffer = [];
 
-    const masse = () => (breite / WELTBREITE) * sicht.zoom;
+    // Rand rund um die Weltform, damit Marken am Kartenrand nicht abgeschnitten werden.
+    const RAND = 10;
+    const masse = () => ((breite - 2 * RAND) / WELTBREITE) * sicht.zoom;
     const zuBild = (lon, lat) => {
       const [x, y] = projizieren(lon, lat);
       return [(x - sicht.mx) * masse() + breite / 2, (sicht.my - y) * masse() + hoehe / 2];
@@ -210,29 +209,65 @@ window.Karte = (() => {
       stift.stroke();
     }
 
+    // Farben der Meeresgebiete: dieselben acht geprüften Farben wie im Lichtnetz der Startseite.
+    const GEBIETSFARBE = { atlantik: "--blau", pazifik: "--violett", mittelmeer: "--orange", "europa-asien": "--gelb", afrika: "--tuerkis", indik: "--pink", asien: "--rot", "nord-ostsee": "--gruen", arktis: "--tinte" };
+
     function zeichnen() {
       if (!breite) return;
-      const f = { see: farbe("--schwarz"), land: farbe("--land"), linie: farbe("--linie"), raster: farbe("--raster"), text: farbe("--text"), matt: farbe("--matt"), akzent: farbe("--akzent"), bernstein: farbe("--bernstein") };
+      const f = { see: farbe("--grund"), aussen: farbe("--meer-2"), meer1: farbe("--meer-1"), meer2: farbe("--meer-2"), land: farbe("--land"), linie: farbe("--rand"), raster: farbe("--flaeche-2"), text: farbe("--tinte"), matt: farbe("--tinte-2"), akzent: farbe("--f"), bernstein: farbe("--gelb") };
+      const hell = window.matchMedia("(prefers-color-scheme: light)").matches;
       stift.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
-      stift.fillStyle = f.see;
+      stift.fillStyle = f.aussen;
       stift.fillRect(0, 0, breite, hoehe);
       stift.lineJoin = "round";
       stift.lineCap = "round";
 
-      // Gradnetz alle 30 Grad und der Rand der Weltkarte.
-      stift.strokeStyle = f.raster;
-      stift.lineWidth = 1;
-      for (let lon = -180; lon <= 180; lon += 30) {
-        const punkte = [];
-        for (let lat = -90; lat <= 90; lat += 5) punkte.push([lat, lon]);
-        linie(punkte);
-      }
-      for (let lat = -60; lat <= 60; lat += 30) linie([[lat, -180], [lat, 180]]);
+      // Meer: das ganze Rechteck der Welt, zur Mitte heller.
+      const [lx, oy] = zuBild(-180, NORD);
+      const [rx, uy] = zuBild(180, SUED);
+      const umriss = () => {
+        stift.beginPath();
+        stift.rect(lx, oy, rx - lx, uy - oy);
+      };
+      const [mx, my] = zuBild(0, 15);
+      const meer = stift.createRadialGradient(mx, my, 0, mx, my, (rx - lx) * 0.65);
+      meer.addColorStop(0, f.meer1);
+      meer.addColorStop(1, f.meer2);
+      umriss();
+      stift.fillStyle = meer;
+      stift.fill();
+      stift.save();
+      umriss();
+      stift.clip();
 
-      // Landflächen.
+      // Meerestiefen (Natural Earth): Flächen tiefer als 200, 2000 und 4000 m, je Stufe etwas dunkler.
+      const tiefen = window.NETZ_TIEFEN;
+      if (tiefen) {
+        stift.fillStyle = hell ? "rgba(10,50,90,0.08)" : "rgba(0,0,0,0.26)";
+        for (const stufe of ["200", "2000", "4000"]) for (const ring of tiefen[stufe] || []) {
+          stift.beginPath();
+          for (let i = 0; i < ring.length; i += 2) {
+            const [x, y] = zuBild(ring[i] / 10, ring[i + 1] / 10);
+            if (i) stift.lineTo(x, y);
+            else stift.moveTo(x, y);
+          }
+          stift.closePath();
+          stift.fill();
+        }
+      }
+
+      // Gradnetz alle 30 Grad, nur innerhalb der Weltform und sehr leise.
+      stift.strokeStyle = f.raster;
+      stift.globalAlpha = 0.5;
+      stift.lineWidth = 1;
+      for (let lon = -150; lon <= 150; lon += 30) linie([[SUED, lon], [NORD, lon]]);
+      for (let lat = -30; lat <= 60; lat += 30) linie([[lat, -180], [lat, 0], [lat, 180]]);
+      stift.globalAlpha = 1;
+
+      // Landflächen mit heller Küstenlinie.
       stift.fillStyle = f.land;
-      stift.strokeStyle = f.linie;
-      stift.lineWidth = 0.6;
+      stift.strokeStyle = hell ? "rgba(20,40,60,0.25)" : "rgba(160,210,235,0.2)";
+      stift.lineWidth = 0.7;
       for (const ring of land.ringe) {
         stift.beginPath();
         for (let i = 0; i < ring.length; i += 2) {
@@ -244,28 +279,56 @@ window.Karte = (() => {
         stift.fill();
         stift.stroke();
       }
+      stift.restore();
+
+      // Tatsächliche Lage in europäischen Gewässern (EMODnet), dünn und hell unter den schematischen Verläufen.
+      const echte = window.NETZ_KABELWEGE;
+      if (stand.wege && echte) {
+        stift.strokeStyle = hell ? "rgba(20,40,60,0.55)" : "rgba(235,245,255,0.6)";
+        stift.lineWidth = 1;
+        for (const l of echte.linien) {
+          stift.beginPath();
+          for (let i = 1; i < l.length; i += 2) {
+            const [x, y] = zuBild(l[i] / 100, l[i + 1] / 100);
+            if (i > 1) stift.lineTo(x, y);
+            else stift.moveTo(x, y);
+          }
+          stift.stroke();
+        }
+      }
 
       treffer = [];
       const gewaehlt = stand.auswahl;
       const istGewaehlt = (art, id) => gewaehlt && gewaehlt.art === art && gewaehlt.id === id;
 
-      // Kabel: erst alle gedämpft, dann das gewählte kräftig darüber.
-      const strich = { betrieb: [], geplant: [5, 4], stillgelegt: [1, 4] };
+      // Kabel in der Farbe ihres Meeres; im dunklen Thema leuchten sie und werden, wo viele liegen, heller.
+      // Ist ein Kabel gewählt, treten die übrigen zurück.
+      const strich = { betrieb: [], geplant: [6, 5], stillgelegt: [1.5, 4] };
+      const kabelFarbe = kabel => kabel.status === "stillgelegt" ? f.matt : farbe(GEBIETSFARBE[kabel.gebiet] || "--tinte");
+      const andereLeise = gewaehlt && gewaehlt.art === "kabel";
+      stift.globalCompositeOperation = hell ? "source-over" : "lighter";
       for (const kabel of stand.kabel) {
         if (istGewaehlt("kabel", kabel.id)) continue;
-        stift.strokeStyle = kabel.status === "stillgelegt" ? f.matt : f.akzent;
-        stift.globalAlpha = gewaehlt && gewaehlt.art === "kabel" ? 0.28 : 0.6;
-        stift.lineWidth = 1;
+        stift.strokeStyle = kabelFarbe(kabel);
         stift.setLineDash(strich[kabel.status] || []);
-        linie(kabelweg(kabel));
+        for (const [breiteLinie, alpha] of hell ? [[1.6, 0.85]] : [[5, 0.07], [1.4, 0.8]]) {
+          stift.lineWidth = breiteLinie;
+          stift.globalAlpha = alpha * (andereLeise ? 0.25 : 1);
+          linie(kabelweg(kabel));
+        }
       }
+      stift.globalCompositeOperation = "source-over";
       stift.globalAlpha = 1;
       for (const kabel of stand.kabel) {
         treffer.push({ art: "kabel", id: kabel.id, name: kabel.name, weg: kabelweg(kabel).map(([lat, lon]) => zuBild(lon, lat).concat(lon)) });
         if (!istGewaehlt("kabel", kabel.id)) continue;
-        stift.strokeStyle = f.bernstein;
-        stift.lineWidth = 2;
         stift.setLineDash(strich[kabel.status] || []);
+        stift.strokeStyle = kabelFarbe(kabel);
+        stift.globalAlpha = 0.25;
+        stift.lineWidth = 9;
+        linie(kabelweg(kabel));
+        stift.globalAlpha = 1;
+        stift.lineWidth = 3;
         linie(kabelweg(kabel));
       }
       stift.setLineDash([]);
@@ -278,22 +341,37 @@ window.Karte = (() => {
           const [x, y] = zuBild(ort.lon, ort.lat);
           const betont = istGewaehlt("ort", ort.id) || (gewaehltesKabel && ort.kabel.includes(gewaehltesKabel.id));
           if (!betont && sicht.zoom < 1.8 && orte.length > 60) continue;
-          stift.fillStyle = betont ? f.bernstein : f.text;
+          stift.fillStyle = f.text;
+          stift.globalAlpha = betont ? 1 : 0.75;
           stift.beginPath();
-          stift.arc(x, y, betont ? 3.2 : 1.8, 0, 7);
+          stift.arc(x, y, betont ? 4 : 1.8, 0, 7);
           stift.fill();
+          stift.globalAlpha = 1;
           treffer.push({ art: "ort", id: ort.id, name: ort.name, x, y, r: 7 });
           if (betont) beschriften.push({ x, y, text: ort.name });
         }
       }
 
-      // Knoten: Quadrate.
+      // Knoten: Ringe mit hellem Kern, die Größe folgt dem Spitzenverkehr.
       for (const knoten of stand.knoten) {
         const [x, y] = zuBild(knoten.lon, knoten.lat);
         const betont = istGewaehlt("knoten", knoten.id);
-        const g = betont ? 5 : 3.2;
-        stift.fillStyle = betont ? f.text : f.bernstein;
-        stift.fillRect(x - g, y - g, 2 * g, 2 * g);
+        const g = (betont ? 3 : 0) + 4 + Math.min(5, Math.sqrt((knoten.spitzeGbit || 300) / 1000) * 1.1);
+        stift.fillStyle = f.bernstein;
+        stift.globalAlpha = 0.18;
+        stift.beginPath();
+        stift.arc(x, y, g + 3, 0, 7);
+        stift.fill();
+        stift.globalAlpha = 1;
+        stift.strokeStyle = betont ? f.text : f.bernstein;
+        stift.lineWidth = betont ? 2.5 : 1.6;
+        stift.beginPath();
+        stift.arc(x, y, g, 0, 7);
+        stift.stroke();
+        stift.fillStyle = f.bernstein;
+        stift.beginPath();
+        stift.arc(x, y, 2, 0, 7);
+        stift.fill();
         treffer.push({ art: "knoten", id: knoten.id, name: knoten.name, x, y, r: 8 });
         if (betont) beschriften.push({ x, y, text: knoten.name });
       }
@@ -301,11 +379,11 @@ window.Karte = (() => {
       // Marken: frei gesetzte Zeichen, etwa Störfälle oder Live-Ereignisse.
       for (const marke of stand.marken) {
         const [x, y] = zuBild(marke.lon, marke.lat);
-        const g = marke.groesse || 4.5;
+        const g = (marke.groesse || 4.5) + 2;
         const betont = istGewaehlt("marke", marke.id);
         stift.fillStyle = marke.farbe || f.bernstein;
         stift.strokeStyle = marke.farbe || f.bernstein;
-        stift.lineWidth = 1.5;
+        stift.lineWidth = 2.4;
         stift.beginPath();
         if (marke.form === "raute") {
           stift.moveTo(x, y - g - 1);
@@ -323,9 +401,9 @@ window.Karte = (() => {
         }
         if (betont) {
           stift.strokeStyle = f.text;
-          stift.lineWidth = 1.5;
+          stift.lineWidth = 2.5;
           stift.beginPath();
-          stift.arc(x, y, g + 5, 0, 7);
+          stift.arc(x, y, g + 6, 0, 7);
           stift.stroke();
           beschriften.push({ x, y, text: marke.name });
         }
@@ -333,14 +411,16 @@ window.Karte = (() => {
       }
 
       // Beschriftungen mit dunklem Grund, damit sie auf Linien lesbar bleiben.
-      stift.font = "11px " + farbe("--mono");
+      stift.font = "600 13px " + farbe("--schrift");
       stift.textBaseline = "middle";
       for (const b of beschriften) {
         const w = stift.measureText(b.text).width;
-        const links = b.x + 8 + w > breite ? b.x - 8 - w : b.x + 8;
-        stift.fillStyle = f.see;
-        stift.globalAlpha = 0.82;
-        stift.fillRect(links - 3, b.y - 8, w + 6, 16);
+        const links = b.x + 14 + w > breite - RAND ? b.x - 14 - w : b.x + 14;
+        stift.fillStyle = f.aussen;
+        stift.globalAlpha = 0.9;
+        stift.beginPath();
+        stift.roundRect(links - 7, b.y - 12, w + 14, 24, 8);
+        stift.fill();
         stift.globalAlpha = 1;
         stift.fillStyle = f.text;
         stift.fillText(b.text, links, b.y);
@@ -379,7 +459,7 @@ window.Karte = (() => {
         return;
       }
       breite = Math.max(200, Math.round(huelle.clientWidth));
-      hoehe = Math.max(220, Math.round(breite * stand.hoch));
+      hoehe = Math.max(240, Math.round((breite - 2 * RAND) * stand.hoch + 2 * RAND));
       const dichte = window.devicePixelRatio || 1;
       leinwand.width = breite * dichte;
       leinwand.height = hoehe * dichte;

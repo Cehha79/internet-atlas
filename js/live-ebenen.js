@@ -151,7 +151,7 @@
     function marken() {
       const liste = [];
       for (const b of beben.daten) liste.push({ id: "beben-" + b.id, lat: b.lat, lon: b.lon, name: T("live.beben") + " " + H.zahlText(b.staerke, 1), farbe: farbe("--rot"), form: "ring", groesse: Math.max(3, (b.staerke - 1.5) * 2.2) });
-      for (const a of ausfaelle.daten) liste.push({ id: "ausfall-" + a.land, lat: a.ort[0], lon: a.ort[1], name: H.landName(a.land), farbe: farbe("--bernstein"), form: "raute", groesse: 5 });
+      for (const a of ausfaelle.daten) liste.push({ id: "ausfall-" + a.land, lat: a.ort[0], lon: a.ort[1], name: H.landName(a.land), farbe: farbe("--gelb"), form: "raute", groesse: 5 });
       for (const [stelle, zahl] of Object.entries(bgp.zaehler)) {
         const ort = messstellen[stelle];
         liste.push({ id: "bgp-" + stelle, lat: ort[0], lon: ort[1], name: stelle.toUpperCase() + " " + ort[2], farbe: farbe("--blau"), form: "kreis", groesse: Math.min(11, 3 + Math.log10(zahl + 1) * 2.4) });
@@ -189,7 +189,7 @@
     ziel.replaceChildren(H.vermerk(T("live.vorab")), koepfe, kartenPlatz, listen, H.grenze(T("live.grenzeEbenen")));
     karte = window.Karte.bauen(kartenPlatz, { orteZeigen: false, legende: [
       { form: "ring", farbe: farbe("--rot"), text: T("live.beben") },
-      { form: "raute", farbe: farbe("--bernstein"), text: T("live.ausfaelle") },
+      { form: "raute", farbe: farbe("--gelb"), text: T("live.ausfaelle") },
       { form: "kreis", farbe: farbe("--blau"), text: T("live.bgp") }
     ] });
     auffrischen();

@@ -3,11 +3,13 @@
 // Die Texte der einzelnen Seiten und Bausteine stehen in eigenen Dateien (js/texte-….js)
 // und werden mit NETZ_TEXTE_DAZU in diese Sammlung aufgenommen.
 window.NETZ_TEXTE = {
-  "marke.unterzeile": { de: "Seekarte", en: "Sea chart", tr: "Deniz haritası" },
   "marke.projekt": { de: "Ein Projekt von MikaTec", en: "A project by MikaTec", tr: "Bir MikaTec projesi" },
 
   "nav.seitennavigation": { de: "Seitennavigation", en: "Site navigation", tr: "Site gezintisi" },
   "nav.bereiche": { de: "Bereiche", en: "Sections", tr: "Bölümler" },
+  "nav.ueberblick": { de: "Überblick", en: "Overview", tr: "Genel bakış" },
+  "nav.nachschlagen": { de: "Nachschlagen", en: "Reference", tr: "Başvuru" },
+  "nav.verstehen": { de: "Verstehen", en: "Understand", tr: "Anlamak" },
   "nav.sprung": { de: "Zum Inhalt springen", en: "Skip to content", tr: "İçeriğe geç" },
   "nav.reiter": { de: "Bausteine dieser Seite", en: "Building blocks of this page", tr: "Bu sayfanın yapı taşları" },
 

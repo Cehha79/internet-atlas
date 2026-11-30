@@ -152,7 +152,7 @@
         { wert: g.sichtbar ? km(2 * g.schraeg) : "–", name: T("sat.zWeg") },
         { wert: km(g.reichweite), name: T("sat.zReichweite") }
       ]),
-      H.balken(T("sat.balkenSat"), g.sichtbar ? ms(g.satMs) : "–", g.sichtbar ? g.satMs / groesste : 0, "var(--bernstein)"),
+      H.balken(T("sat.balkenSat"), g.sichtbar ? ms(g.satMs) : "–", g.sichtbar ? g.satMs / groesste : 0, "var(--gelb)"),
       H.balken(T("sat.balkenFaser"), ms(g.faserMs), g.faserMs / groesste)
     ];
     if (!g.sichtbar) {
@@ -176,7 +176,7 @@
         fuellen(T("sat.kapStarlink"), { datum: H.datumText(STARLINK.datum) }),
         fuellen(T("sat.wertKnapp"), { z: H.zahlText(STARLINK.kapazitaetTbit, 0) }),
         STARLINK.kapazitaetTbit / WELT.kapazitaetTbit,
-        "var(--bernstein)"
+        "var(--gelb)"
       ),
       H.balken(fuellen(T("sat.kapKabel"), { datum: H.datumText(DUNANT.datum) }), tbit(DUNANT.kapazitaetTbit), DUNANT.kapazitaetTbit / WELT.kapazitaetTbit),
       H.balken(T("sat.kapWelt"), tbit(WELT.kapazitaetTbit), 1, "var(--blau)")

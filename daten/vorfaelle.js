@@ -3,7 +3,620 @@
 // nur die meistgenannte Vermutung; die Seite zeigt sie als nicht gesichert und weist niemandem Schuld zu.
 // ort: ungefähre Lage, aus den Ortsangaben der Quellen abgeleitet; null, wenn die Quellen die Stelle nicht bestätigen.
 // quellen.art: primaer (Betreiber, Behörde, Fachverband), analyse (Messdienst, Fachanalyse) oder presse.
+// art: kabel, routing, rechenzentrum oder abschaltung. anlagen: betroffene Rechenzentren (nur bei rechenzentrum).
+// verfahren: Schritte vor Behörden und Gerichten (datum oder null, stelle, entscheidung, rechtskraeftig true/false wenn bekannt).
+// Personen werden nicht genannt, nur Schiffe und Unternehmen.
 window.NETZ_VORFAELLE = [
+  {
+    id: "smw5-karachi-2026",
+    datum: "2026-11-18",
+    art: "kabel",
+    ursache: "unklar",
+    gesichert: false,
+    titel: {
+      de: "Pakistan: Fehler am Kabel SEA-ME-WE 5 vor Karachi",
+      en: "Pakistan: fault on SEA-ME-WE 5 off Karachi",
+      tr: "Pakistan: Karaçi açıklarında SEA-ME-WE 5 kablosunda arıza"
+    },
+    text: {
+      de: "Am 18. November 2026 meldete die pakistanische Regulierungsbehörde PTA einen Fehler am Kabel SEA-ME-WE 5 rund 11 km vor der Küste; das Internet in Pakistan war gestört. Am 28. November meldete die PTA die Reparatur. Eine Ursache nannte sie nicht; Behauptungen über einen Schnitt im Golf von Oman stützt keine amtliche Stelle.",
+      en: "On 18 November 2026 Pakistan's regulator PTA reported a fault on the SEA-ME-WE 5 cable about 11 km off the coast; internet service in Pakistan was disrupted. On 28 November the PTA reported the repair. It gave no cause; claims of a cut in the Gulf of Oman are not supported by any official body.",
+      tr: "18 Kasım 2026'da Pakistan düzenleyici kurumu PTA, kıyıdan yaklaşık 11 km açıkta SEA-ME-WE 5 kablosunda arıza bildirdi; Pakistan'da internet aksadı. PTA 28 Kasım'da onarımı duyurdu. Bir neden belirtmedi; Umman Körfezi'nde kesik olduğu iddiasını hiçbir resmi kurum desteklemiyor."
+    },
+    ort: {
+      name: {
+        de: "vor Karachi, rund 11 km vor der Küste",
+        en: "off Karachi, about 11 km from the coast",
+        tr: "Karaçi açıkları, kıyıdan yaklaşık 11 km"
+      },
+      lat: 24.75,
+      lon: 66.9
+    },
+    kabel: [
+      "SEA-ME-WE 5"
+    ],
+    netze: [],
+    dauerTage: 10,
+    quellen: [
+      {
+        name: "The Nation: PTA announces internet services return to normal, submarine cable fault rectified (29.11.2026)",
+        url: "https://nation.com.pk/29-Nov-2026/pta-announces-internet-services-return-normal-submarine-cable-fault-rectified",
+        art: "presse"
+      },
+      {
+        name: "Snowrock: Pakistan internet and the SMW5 cable",
+        url: "https://snowrock.com/insights/pakistan-internet-smw5-gulf-of-oman-cable",
+        art: "analyse"
+      }
+    ],
+    offen: [
+      "ursache"
+    ],
+    geprueftAm: "2026-11-30"
+  },
+  {
+    id: "aws-bahrain-2026",
+    datum: "2026-03-02",
+    art: "rechenzentrum",
+    ursache: "drohne",
+    gesichert: true,
+    titel: {
+      de: "Bahrain: Rechenzentren von AWS nach Drohnen ausgefallen",
+      en: "Bahrain: AWS data centres down after drones",
+      tr: "Bahreyn: AWS veri merkezleri insansız hava araçları sonrası devre dışı"
+    },
+    text: {
+      de: "Am 2. März 2026 meldete AWS Stromprobleme in einer Zone der Region Bahrain; laut AWS schlug eine Drohne in der Nähe einer Anlage ein. Am 23. März war die Region nach weiterer Drohnenaktivität erneut gestört; am 1. April bestätigte Bahrain einen Brand in der Anlage eines nicht genannten Unternehmens nach einem Angriff. Im September 2026 meldete AWS, die Region lasse sich nach dem Ausfall einer zweiten Zone im April nicht wiederherstellen.",
+      en: "On 2 March 2026 AWS reported power problems in one zone of its Bahrain region; according to AWS a drone struck close to one of its facilities. On 23 March the region was disrupted again after further drone activity; on 1 April Bahrain confirmed a fire at an unnamed company's facility after an attack. In September 2026 AWS said the region could not be restored after a second zone failed in April.",
+      tr: "AWS 2 Mart 2026'da Bahreyn bölgesindeki bir alanda elektrik sorunları bildirdi; AWS'ye göre bir insansız hava aracı tesislerinden birinin yakınına düştü. 23 Mart'ta bölge yeni insansız hava aracı faaliyetinden sonra yine aksadı; Bahreyn 1 Nisan'da bir saldırının ardından adı verilmeyen bir şirketin tesisinde yangın çıktığını doğruladı. AWS Eylül 2026'da, nisan ayında ikinci bir alanın da devre dışı kalmasından sonra bölgenin yeniden kurulamayacağını açıkladı."
+    },
+    ort: null,
+    anlagen: [
+      "AWS ME-SOUTH-1 (Bahrain)"
+    ],
+    kabel: [],
+    netze: [],
+    dauerTage: null,
+    quellen: [
+      {
+        name: "AWS Health Dashboard: ME-SOUTH-1, Meldungen vom 02.03. bis 15.09.2026",
+        url: "https://health.aws.amazon.com/public/currentevents",
+        art: "primaer"
+      },
+      {
+        name: "Reuters via The Star: Amazon says AWS Bahrain region disrupted following drone activity (24.03.2026)",
+        url: "https://www.thestar.com.my/tech/tech-news/2026/03/24/exclusive-amazon-says-aws039s-bahrain-region-039disrupted039-following-drone-activity",
+        art: "presse"
+      },
+      {
+        name: "Verdict: Amazon's Bahrain centre hit (02.04.2026)",
+        url: "https://www.verdict.co.uk/amazons-bahrain-centre-hit/",
+        art: "presse"
+      },
+      {
+        name: "CNBC: AWS can't restore service to Bahrain, UAE six months after strikes (15.09.2026)",
+        url: "https://www.cnbc.com/2026/09/15/aws-cant-restore-service-to-bahrain-uae-6-months-after-iran-strikes.html",
+        art: "presse"
+      }
+    ],
+    geprueftAm: "2026-11-30"
+  },
+  {
+    id: "aws-vae-2026",
+    datum: "2026-03-01",
+    art: "rechenzentrum",
+    ursache: "drohne",
+    gesichert: true,
+    titel: {
+      de: "Emirate: zwei Rechenzentren von AWS von Drohnen getroffen",
+      en: "UAE: two AWS data centres struck by drones",
+      tr: "BAE: iki AWS veri merkezi insansız hava araçlarıyla vuruldu"
+    },
+    text: {
+      de: "Am 1. März 2026 trafen laut AWS „Objekte“ ein Rechenzentrum der Region in den Vereinigten Arabischen Emiraten; es entstanden Funken und Feuer, die Feuerwehr schaltete den Strom ab. Am 2. März fiel eine zweite Zone aus. Am 3. März schrieb AWS, zwei Anlagen seien von Drohnen direkt getroffen worden; wer sie schickte, nennt AWS nicht. Im September 2026 meldete AWS, die Daten der ersten Zone ließen sich nicht wiederherstellen.",
+      en: "On 1 March 2026, according to AWS, “objects” struck a data centre of its region in the United Arab Emirates, causing sparks and fire; the fire brigade cut the power. On 2 March a second zone failed. On 3 March AWS wrote that two facilities had been directly struck by drones; AWS does not say who sent them. In September 2026 AWS said the data in the first zone could not be restored.",
+      tr: "AWS'ye göre 1 Mart 2026'da Birleşik Arap Emirlikleri'ndeki bölgesine ait bir veri merkezine “nesneler” isabet etti; kıvılcım ve yangın çıktı, itfaiye elektriği kesti. 2 Mart'ta ikinci bir alan devre dışı kaldı. AWS 3 Mart'ta iki tesisin insansız hava araçlarıyla doğrudan vurulduğunu yazdı; bunları kimin gönderdiğini belirtmiyor. AWS Eylül 2026'da ilk alandaki verilerin kurtarılamayacağını açıkladı."
+    },
+    ort: null,
+    anlagen: [
+      "AWS ME-CENTRAL-1 (Vereinigte Arabische Emirate), Zonen mec1-az2 und mec1-az3"
+    ],
+    kabel: [],
+    netze: [],
+    dauerTage: null,
+    quellen: [
+      {
+        name: "AWS Health Dashboard: ME-CENTRAL-1, Meldungen vom 01.03. bis 15.09.2026",
+        url: "https://health.aws.amazon.com/public/currentevents",
+        art: "primaer"
+      },
+      {
+        name: "Cloudflare: Q1 2026 Internet disruption summary (28.04.2026)",
+        url: "https://blog.cloudflare.com/q1-2026-internet-disruption-summary/",
+        art: "analyse"
+      },
+      {
+        name: "The Register: Amazon outages in the Middle East (02.03.2026)",
+        url: "https://www.theregister.com/2026/03/02/amazon_outages_middle_east/",
+        art: "presse"
+      },
+      {
+        name: "CNBC: AWS can't restore service to Bahrain, UAE six months after strikes (15.09.2026)",
+        url: "https://www.cnbc.com/2026/09/15/aws-cant-restore-service-to-bahrain-uae-6-months-after-iran-strikes.html",
+        art: "presse"
+      }
+    ],
+    geprueftAm: "2026-11-30"
+  },
+  {
+    id: "iran-abschaltung-2026",
+    datum: "2026-02-28",
+    art: "abschaltung",
+    ursache: "abschaltung",
+    gesichert: false,
+    titel: {
+      de: "Iran: Internet 88 Tage lang landesweit abgeschaltet",
+      en: "Iran: internet shut down nationwide for 88 days",
+      tr: "İran: internet 88 gün boyunca ülke çapında kapatıldı"
+    },
+    text: {
+      de: "Ab dem 28. Februar 2026 brach der Internetverkehr im Iran mit Beginn der Militärschläge auf weit unter ein Prozent ein. Laut Cloudflare und IODA lief die Sperre über Filter und Freigabelisten; die Adressbereiche blieben im Routing sichtbar. Ab dem 26. Mai kehrte der Verkehr teilweise zurück, Einschränkungen blieben. Die Messdienste sprechen von einer staatlichen Maßnahme; eine förmliche Anordnung ist nicht veröffentlicht.",
+      en: "From 28 February 2026, as the military strikes began, internet traffic in Iran collapsed to well under one per cent. According to Cloudflare and IODA the block worked through filters and allow lists; the address ranges remained visible in routing. From 26 May traffic partly returned, restrictions remained. The measurement services describe a government measure; no formal order has been published.",
+      tr: "28 Şubat 2026'dan itibaren askerî saldırıların başlamasıyla İran'daki internet trafiği yüzde birin çok altına düştü. Cloudflare ve IODA'ya göre engel filtreler ve izin listeleriyle uygulandı; adres blokları yönlendirmede görünür kaldı. 26 Mayıs'tan itibaren trafik kısmen geri döndü, kısıtlamalar sürdü. Ölçüm servisleri bunu devlet önlemi olarak nitelendiriyor; resmî bir karar yayımlanmadı."
+    },
+    ort: {
+      name: {
+        de: "Iran, landesweit",
+        en: "Iran, nationwide",
+        tr: "İran, ülke çapında"
+      },
+      lat: 32.5,
+      lon: 53.7
+    },
+    kabel: [],
+    netze: [],
+    dauerTage: 88,
+    quellen: [
+      {
+        name: "Cloudflare: Iran's internet partially restored (27.05.2026)",
+        url: "https://blog.cloudflare.com/iran-internet-partially-restored-may-2026/",
+        art: "analyse"
+      },
+      {
+        name: "Cloudflare: Q2 2026 Internet disruption summary (28.07.2026)",
+        url: "https://blog.cloudflare.com/q2-2026-internet-disruption-summary/",
+        art: "analyse"
+      },
+      {
+        name: "IODA: From war to sovereignty, the normalization of tiered internet in Iran (27.04.2026)",
+        url: "https://ioda.inetintel.cc.gatech.edu/reports/from-war-to-sovereignty-the-normalization-of-tiered-internet-in-iran/",
+        art: "analyse"
+      },
+      {
+        name: "CircleID: Iran begins restoring internet after record 88-day blackout",
+        url: "https://circleid.com/posts/iran-begins-restoring-internet-after-record-88-day-blackout",
+        art: "presse"
+      }
+    ],
+    offen: [
+      "ursache"
+    ],
+    geprueftAm: "2026-11-30"
+  },
+  {
+    id: "liepaja-2026",
+    datum: "2026-01-02",
+    art: "kabel",
+    ursache: "unklar",
+    gesichert: false,
+    titel: {
+      de: "Ostsee: Kabel zwischen Šventoji und Liepāja beschädigt",
+      en: "Baltic Sea: cable between Šventoji and Liepāja damaged",
+      tr: "Baltık Denizi: Šventoji ile Liepāja arasındaki kablo hasarlı"
+    },
+    text: {
+      de: "Am 2. Januar 2026 wurde ein rund 65 km langes Glasfaserkabel zwischen Šventoji in Litauen und Liepāja in Lettland beschädigt; Kunden merkten laut lettischen Angaben nichts. Die lettische Polizei durchsuchte ein Schiff, fand aber keine Verbindung zum Schaden und prüft auch Wettereinflüsse.",
+      en: "On 2 January 2026 a fibre-optic cable of about 65 km between Šventoji in Lithuania and Liepāja in Latvia was damaged; according to Latvian statements customers noticed nothing. Latvian police searched a ship but found no link to the damage and are also examining weather effects.",
+      tr: "2 Ocak 2026'da Litvanya'daki Šventoji ile Letonya'daki Liepāja arasında yaklaşık 65 km uzunluğundaki bir fiber optik kablo hasar gördü; Letonya'nın açıklamasına göre müşteriler bir şey fark etmedi. Letonya polisi bir gemiyi aradı, ancak hasarla bağlantı bulamadı ve hava koşullarının etkisini de inceliyor."
+    },
+    ort: {
+      name: {
+        de: "Ostsee vor Liepāja",
+        en: "Baltic Sea off Liepāja",
+        tr: "Liepāja açıklarında Baltık Denizi"
+      },
+      lat: 56.4,
+      lon: 20.7
+    },
+    kabel: [
+      "Šventoji–Liepāja"
+    ],
+    netze: [],
+    dauerTage: null,
+    quellen: [
+      {
+        name: "LSM: Cable damage in Baltic Sea near Liepāja (05.01.2026)",
+        url: "https://eng.lsm.lv/article/society/crime/05.01.2026-cable-damage-in-baltic-sea-near-liepaja-latvia.a628531/",
+        art: "presse"
+      }
+    ],
+    offen: [
+      "ursache"
+    ],
+    geprueftAm: "2026-11-30"
+  },
+  {
+    id: "fitburg-2025",
+    datum: "2025-12-31",
+    art: "kabel",
+    ursache: "anker",
+    gesichert: true,
+    titel: {
+      de: "Finnischer Meerbusen: Fitburg schleppt Anker über Kabel",
+      en: "Gulf of Finland: Fitburg drags anchor across cables",
+      tr: "Finlandiya Körfezi: Fitburg çapasını kabloların üzerinden sürükledi"
+    },
+    text: {
+      de: "In der Silvesternacht 2025 schleppte das Frachtschiff Fitburg seine Ankerkette über rund 130 km über den Grund des Finnischen Meerbusens. Beschädigt wurden ein Kabel von Elisa zwischen Finnland und Estland und ein Kabel von Arelion. Finnische Behörden brachten das Schiff nach Kantvik. Das Amtsgericht Helsinki stellte im November 2026 fest, dass der Anker die Schäden verursachte, und verurteilte zwei Seeleute; das Urteil ist nicht rechtskräftig.",
+      en: "On New Year's Eve 2025 the cargo ship Fitburg dragged its anchor chain for about 130 km across the bed of the Gulf of Finland. A cable of Elisa between Finland and Estonia and a cable of Arelion were damaged. Finnish authorities took the ship to Kantvik. In November 2026 the Helsinki District Court found that the anchor caused the damage and convicted two seafarers; the judgment is not final.",
+      tr: "2025 yılbaşı gecesi Fitburg adlı yük gemisi çapa zincirini Finlandiya Körfezi'nin tabanında yaklaşık 130 km sürükledi. Elisa'nın Finlandiya ile Estonya arasındaki bir kablosu ve Arelion'un bir kablosu hasar gördü. Fin makamları gemiyi Kantvik'e götürdü. Helsinki Asliye Mahkemesi Kasım 2026'da hasara çapanın yol açtığını saptadı ve iki denizciyi mahkûm etti; karar kesinleşmedi."
+    },
+    ort: {
+      name: {
+        de: "Finnischer Meerbusen, Schaden am Kabel von Elisa in der estnischen Wirtschaftszone",
+        en: "Gulf of Finland, damage to the Elisa cable in the Estonian economic zone",
+        tr: "Finlandiya Körfezi, Elisa kablosundaki hasar Estonya ekonomik bölgesinde"
+      },
+      lat: 59.7,
+      lon: 24.9
+    },
+    kabel: [
+      "Elisa Helsinki–Tallinn",
+      "Arelion"
+    ],
+    netze: [],
+    dauerTage: null,
+    verfahren: [
+      {
+        datum: "2026-06-15",
+        stelle: {
+          de: "Staatsanwaltschaft Finnland",
+          en: "Finnish prosecution service",
+          tr: "Finlandiya savcılığı"
+        },
+        entscheidung: {
+          de: "Anklage gegen Kapitän und Bootsmann wegen schwerer Sabotage und schwerer Störung des Fernmeldeverkehrs.",
+          en: "Charges against the master and the boatswain for aggravated sabotage and aggravated interference with telecommunications.",
+          tr: "Kaptan ve lostromo hakkında ağır sabotaj ve haberleşmenin ağır şekilde engellenmesi suçlamasıyla dava açıldı."
+        }
+      },
+      {
+        datum: "2026-11-05",
+        stelle: {
+          de: "Amtsgericht Helsinki",
+          en: "Helsinki District Court",
+          tr: "Helsinki Asliye Mahkemesi"
+        },
+        entscheidung: {
+          de: "Schuldig der schweren Sabotage; Freiheitsstrafen von 3 Jahren 6 Monaten und 2 Jahren 10 Monaten ohne Bewährung; Finnland ist zuständig.",
+          en: "Guilty of aggravated sabotage; prison sentences of 3 years 6 months and 2 years 10 months without probation; Finland has jurisdiction.",
+          tr: "Ağır sabotajdan suçlu; ertelemesiz 3 yıl 6 ay ve 2 yıl 10 ay hapis cezası; Finlandiya yetkili."
+        },
+        rechtskraeftig: false
+      }
+    ],
+    quellen: [
+      {
+        name: "Amtsgericht Helsinki: Urteil in der Sache Fitburg (05.11.2026)",
+        url: "https://www.tuomioistuimet.fi/ajankohtaista/tiedotteet/karajaoikeus-on-antanut-tuomion-ns-fitburg-asiassa/",
+        art: "primaer"
+      },
+      {
+        name: "Staatsanwaltschaft Finnland: Charges brought in the case concerning the cutting of submarine cables on New Year's Eve 2025 (15.06.2026)",
+        url: "https://www.syyttajalaitos.fi/en/news/news-archive/charges-brought-in-the-case-concerning-the-cutting-of-submarine-cables-in-the-gulf-of-finland-on-new-years-eve-2025/",
+        art: "primaer"
+      },
+      {
+        name: "Polizei Finnland: Fitburg vessel to move to international waters (12.01.2026)",
+        url: "https://poliisi.fi/en/-/fitburg-vessel-to-move-to-international-waters-under-border-guard-s-control",
+        art: "primaer"
+      },
+      {
+        name: "ERR: Finland detains vessel after cable damaged between Tallinn and Helsinki (31.12.2025)",
+        url: "https://news.err.ee/1609898537/finland-detains-vessel-after-cable-damaged-between-tallinn-and-helsinki",
+        art: "presse"
+      }
+    ],
+    geprueftAm: "2026-11-30"
+  },
+  {
+    id: "peace-2025",
+    datum: "2025-10-20",
+    art: "kabel",
+    ursache: "unklar",
+    gesichert: false,
+    titel: {
+      de: "Rotes Meer: Schnitt am Kabel PEACE nahe Sudan",
+      en: "Red Sea: cut on the PEACE cable near Sudan",
+      tr: "Kızıldeniz: Sudan yakınında PEACE kablosunda kesik"
+    },
+    text: {
+      de: "Am 20. Oktober 2025 fiel beim pakistanischen Anbieter StormFiber etwa die Hälfte des Verkehrs weg; Cloudflare führt das auf einen Schnitt am Kabel PEACE im Roten Meer nahe Sudan zurück. Gegen Abend war der Verkehr umgeleitet und wieder nahe normal. Eine Angabe des Betreibers zur Ursache gibt es nicht.",
+      en: "On 20 October 2025 the Pakistani provider StormFiber lost about half of its traffic; Cloudflare attributes this to a cut on the PEACE cable in the Red Sea near Sudan. By the evening traffic had been rerouted and was close to normal again. There is no statement from the operator on the cause.",
+      tr: "20 Ekim 2025'te Pakistanlı sağlayıcı StormFiber trafiğinin yaklaşık yarısını kaybetti; Cloudflare bunu Kızıldeniz'de Sudan yakınında PEACE kablosundaki bir kesiğe bağlıyor. Akşama doğru trafik başka yollara aktarıldı ve neredeyse normale döndü. İşletmecinin nedene ilişkin bir açıklaması yok."
+    },
+    ort: {
+      name: {
+        de: "Rotes Meer nahe Sudan",
+        en: "Red Sea near Sudan",
+        tr: "Sudan yakınında Kızıldeniz"
+      },
+      lat: 19.5,
+      lon: 38.5
+    },
+    kabel: [
+      "PEACE Cable"
+    ],
+    netze: [],
+    dauerTage: null,
+    quellen: [
+      {
+        name: "Cloudflare: Q4 2025 Internet disruption summary (26.01.2026)",
+        url: "https://blog.cloudflare.com/q4-2025-internet-disruption-summary/",
+        art: "analyse"
+      },
+      {
+        name: "Pakistan Today: StormFiber pledges full restoration after weeklong internet disruptions (24.10.2025)",
+        url: "https://profit.pakistantoday.com.pk/2025/10/24/stormfiber-pledges-full-restoration-by-monday-after-weeklong-internet-disruptions/",
+        art: "presse"
+      }
+    ],
+    offen: [
+      "ursache"
+    ],
+    geprueftAm: "2026-11-30"
+  },
+  {
+    id: "tdm2-matsu-2025",
+    datum: "2025-10-07",
+    art: "kabel",
+    ursache: "fischerei",
+    gesichert: true,
+    titel: {
+      de: "Matsu: Fischkutter beschädigt Kabel TDM2",
+      en: "Matsu: fishing boat damages the TDM2 cable",
+      tr: "Matsu: balıkçı teknesi TDM2 kablosuna zarar verdi"
+    },
+    text: {
+      de: "Am 7. Oktober 2025 beschädigte ein chinesischer Fischkutter mit seinem Grundschleppnetz zwei Fasern des Kabels TDM2 zwischen Taiwan und Matsu nördlich von Dongyin; das Netz hatte sich am Anker eines Wracks verfangen. Die übrigen Fasern reichten für den Verkehr. Das Bezirksgericht Lienchiang verurteilte den Kapitän wegen Fahrlässigkeit; das Urteil ist rechtskräftig.",
+      en: "On 7 October 2025 a Chinese fishing boat damaged two fibres of the TDM2 cable between Taiwan and Matsu north of Dongyin with its bottom trawl; the net had caught on the anchor of a wreck. The remaining fibres carried the traffic. Lienchiang District Court convicted the master of negligence; the judgment is final.",
+      tr: "7 Ekim 2025'te bir Çin balıkçı teknesi dip trolüyle Dongyin'in kuzeyinde Tayvan ile Matsu arasındaki TDM2 kablosunun iki lifine zarar verdi; ağ bir batığın çapasına takılmıştı. Kalan lifler trafiği taşıdı. Lienchiang Bölge Mahkemesi kaptanı taksirden mahkûm etti; karar kesinleşti."
+    },
+    ort: {
+      name: {
+        de: "rund 4,2 Seemeilen nördlich von Dongyin (Matsu)",
+        en: "about 4.2 nautical miles north of Dongyin (Matsu)",
+        tr: "Dongyin'in (Matsu) yaklaşık 4,2 deniz mili kuzeyi"
+      },
+      lat: 26.3991,
+      lon: 120.5797
+    },
+    kabel: [
+      "Taiwan–Matsu Nr. 2 (TDM2)"
+    ],
+    netze: [],
+    dauerTage: null,
+    verfahren: [
+      {
+        datum: "2025-12-04",
+        stelle: {
+          de: "Bezirksgericht Lienchiang",
+          en: "Lienchiang District Court",
+          tr: "Lienchiang Bölge Mahkemesi"
+        },
+        entscheidung: {
+          de: "Drei Monate Freiheitsstrafe wegen fahrlässiger Beschädigung, in eine Geldstrafe umwandelbar.",
+          en: "Three months' imprisonment for negligent damage, convertible into a fine.",
+          tr: "Taksirle zarar verme nedeniyle para cezasına çevrilebilir üç ay hapis."
+        },
+        rechtskraeftig: true
+      }
+    ],
+    quellen: [
+      {
+        name: "Bezirksgericht Lienchiang: Urteil 114年度訴字第20號 (04.12.2025)",
+        url: "https://judgment.judicial.gov.tw/FILES/LCDM/114%2c%e8%a8%b4%2c20%2c20251204%2c1.pdf",
+        art: "primaer"
+      },
+      {
+        name: "Küstenwache Taiwan (CGA): Mitteilung zur Abschiebung des Kapitäns (08.01.2026)",
+        url: "https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=166730&ctNode=650&mp=999",
+        art: "primaer"
+      },
+      {
+        name: "CNA: Bericht zum Fall TDM2 (08.01.2026)",
+        url: "https://cna.com.tw/news/asoc/202601080338.aspx",
+        art: "presse"
+      }
+    ],
+    geprueftAm: "2026-11-30"
+  },
+  {
+    id: "tp3-penghu-2025",
+    datum: "2025-02-25",
+    art: "kabel",
+    ursache: "anker",
+    gesichert: true,
+    titel: {
+      de: "Taiwan: Frachter Hong Tai 58 zerreißt Kabel nach Penghu",
+      en: "Taiwan: freighter Hong Tai 58 severs the cable to Penghu",
+      tr: "Tayvan: Hong Tai 58 yük gemisi Penghu kablosunu kopardı"
+    },
+    text: {
+      de: "Am 25. Februar 2025 riss das Inlandskabel TP3 zwischen Taiwan und Penghu in 18 m Tiefe. Der Frachter Hong Tai 58 hatte tagelang im Ankerverbotsgebiet geankert und war mit nicht haltendem Anker über die Kabeltrasse getrieben. Der Verkehr lief über andere Kabel weiter. Das Bezirksgericht Tainan verurteilte den Kapitän wegen bedingten Vorsatzes; das Urteil ist rechtskräftig.",
+      en: "On 25 February 2025 the domestic cable TP3 between Taiwan and Penghu was severed at a depth of 18 m. The freighter Hong Tai 58 had anchored for days in a no-anchoring zone and drifted across the cable route with its anchor not holding. Traffic continued over other cables. Tainan District Court convicted the master of conditional intent; the judgment is final.",
+      tr: "25 Şubat 2025'te Tayvan ile Penghu arasındaki iç hat kablosu TP3, 18 m derinlikte koptu. Hong Tai 58 yük gemisi günlerce demirleme yasağı olan bölgede demirlemiş ve tutmayan çapasıyla kablo güzergâhının üzerinden sürüklenmişti. Trafik diğer kablolar üzerinden sürdü. Tainan Bölge Mahkemesi kaptanı olası kastla mahkûm etti; karar kesinleşti."
+    },
+    ort: {
+      name: {
+        de: "vor Tainan, Kabeltrasse Taiwan–Penghu",
+        en: "off Tainan, Taiwan–Penghu cable route",
+        tr: "Tainan açıkları, Tayvan–Penghu kablo güzergâhı"
+      },
+      lat: 23.2,
+      lon: 119.95
+    },
+    kabel: [
+      "Taiwan–Penghu Nr. 3 (TP3)"
+    ],
+    netze: [],
+    dauerTage: null,
+    verfahren: [
+      {
+        datum: "2025-04-11",
+        stelle: {
+          de: "Staatsanwaltschaft Tainan",
+          en: "Tainan prosecutors",
+          tr: "Tainan savcılığı"
+        },
+        entscheidung: {
+          de: "Anklage gegen den Kapitän; die übrige Besatzung wird nicht angeklagt.",
+          en: "Charges against the master; the rest of the crew is not charged.",
+          tr: "Kaptan hakkında dava açıldı; mürettebatın geri kalanı hakkında dava açılmadı."
+        }
+      },
+      {
+        datum: "2025-06-12",
+        stelle: {
+          de: "Bezirksgericht Tainan",
+          en: "Tainan District Court",
+          tr: "Tainan Bölge Mahkemesi"
+        },
+        entscheidung: {
+          de: "Drei Jahre Freiheitsstrafe nach dem Telekommunikationsgesetz, bedingter Vorsatz.",
+          en: "Three years' imprisonment under the Telecommunications Management Act, conditional intent.",
+          tr: "Telekomünikasyon Yönetimi Kanunu'na göre olası kastla üç yıl hapis."
+        }
+      },
+      {
+        datum: null,
+        stelle: {
+          de: "Obergericht Taiwan, Zweigstelle Tainan",
+          en: "Taiwan High Court, Tainan Branch",
+          tr: "Tayvan Yüksek Mahkemesi, Tainan Şubesi"
+        },
+        entscheidung: {
+          de: "Berufung verworfen; das Strafurteil ist rechtskräftig. Das Datum ist nicht veröffentlicht.",
+          en: "Appeal dismissed; the criminal judgment is final. The date has not been published.",
+          tr: "İstinaf reddedildi; ceza kararı kesinleşti. Tarih yayımlanmadı."
+        },
+        rechtskraeftig: true
+      },
+      {
+        datum: "2026-03-24",
+        stelle: {
+          de: "Bezirksgericht Tainan, Zivilsache",
+          en: "Tainan District Court, civil case",
+          tr: "Tainan Bölge Mahkemesi, hukuk davası"
+        },
+        entscheidung: {
+          de: "Schadenersatz von 18.222.398 Taiwan-Dollar an Chunghwa Telecom.",
+          en: "Damages of 18,222,398 Taiwan dollars to Chunghwa Telecom.",
+          tr: "Chunghwa Telecom'a 18.222.398 Tayvan doları tazminat."
+        }
+      }
+    ],
+    quellen: [
+      {
+        name: "Bezirksgericht Tainan: Strafurteil 114年度訴字第235號 (12.06.2025)",
+        url: "https://judgment.judicial.gov.tw/FILES/TNDM/114%2c%e8%a8%b4%2c235%2c20250612%2c1.pdf",
+        art: "primaer"
+      },
+      {
+        name: "Bezirksgericht Tainan: Zivilurteil 114年度重訴字第233號 (24.03.2026)",
+        url: "https://judgment.judicial.gov.tw/FILES/TNDV/114%2c%e9%87%8d%e8%a8%b4%2c233%2c20260324%2c1.pdf",
+        art: "primaer"
+      },
+      {
+        name: "Digitalministerium Taiwan (MODA): Mitteilung zum Kabel TP3 (25.02.2025)",
+        url: "https://moda.gov.tw/en/press/press-releases/15362",
+        art: "primaer"
+      },
+      {
+        name: "Küstenwache Taiwan (CGA): Mitteilung zum Verfahren (01.04.2026)",
+        url: "https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=167358&ctNode=650&mp=999",
+        art: "primaer"
+      }
+    ],
+    geprueftAm: "2026-11-30"
+  },
+  {
+    id: "tpe-yehliu-2025",
+    datum: "2025-01-03",
+    art: "kabel",
+    ursache: "anker",
+    gesichert: false,
+    titel: {
+      de: "Taiwan: Kabel TPE vor der Nordküste beschädigt",
+      en: "Taiwan: TPE cable damaged off the north coast",
+      tr: "Tayvan: kuzey kıyısı açıklarında TPE kablosu hasarlı"
+    },
+    text: {
+      de: "Am 3. Januar 2025 meldete Chunghwa Telecom einen Schaden am internationalen Kabel TPE nordöstlich von Yehliu. Das Digitalministerium verdächtigt den Frachter Shunxin 39, das Kabel mit dem Anker beschädigt zu haben, und übergab die Beweise der Staatsanwaltschaft; ein Ergebnis ist nicht veröffentlicht. Das Schiff wurde nicht festgehalten.",
+      en: "On 3 January 2025 Chunghwa Telecom reported damage to the international TPE cable north-east of Yehliu. The Ministry of Digital Affairs suspects the freighter Shunxin 39 of having damaged the cable with its anchor and passed the evidence to prosecutors; no result has been published. The ship was not detained.",
+      tr: "Chunghwa Telecom 3 Ocak 2025'te Yehliu'nun kuzeydoğusunda uluslararası TPE kablosunda hasar bildirdi. Dijital İşler Bakanlığı, kabloya çapasıyla Shunxin 39 yük gemisinin zarar verdiğinden şüpheleniyor ve delilleri savcılığa iletti; bir sonuç yayımlanmadı. Gemi alıkonmadı."
+    },
+    ort: {
+      name: {
+        de: "nordöstlich von Yehliu vor der Nordküste Taiwans",
+        en: "north-east of Yehliu off Taiwan's north coast",
+        tr: "Tayvan'ın kuzey kıyısı açıklarında Yehliu'nun kuzeydoğusu"
+      },
+      lat: 25.35,
+      lon: 121.85
+    },
+    kabel: [
+      "Trans-Pacific Express (TPE)"
+    ],
+    netze: [],
+    dauerTage: 17,
+    verfahren: [
+      {
+        datum: "2025-01-08",
+        stelle: {
+          de: "Staatsanwaltschaft Keelung",
+          en: "Keelung prosecutors",
+          tr: "Keelung savcılığı"
+        },
+        entscheidung: {
+          de: "Ermittlungsverfahren eröffnet; bis Februar 2026 kein veröffentlichtes Ergebnis.",
+          en: "Investigation opened; no published result as of February 2026.",
+          tr: "Soruşturma başlatıldı; Şubat 2026 itibarıyla yayımlanmış bir sonuç yok."
+        }
+      }
+    ],
+    quellen: [
+      {
+        name: "Digitalministerium Taiwan (MODA): Mitteilung zum Kabel TPE (06.01.2025)",
+        url: "https://moda.gov.tw/en/press/press-releases/14990",
+        art: "primaer"
+      },
+      {
+        name: "Digitalministerium Taiwan (MODA): Bericht zu den Schadensursachen 2025 (03/2026)",
+        url: "https://www-api.moda.gov.tw/File/Get/moda/zh-tw/kj9vSvBw5wUeqla",
+        art: "primaer"
+      },
+      {
+        name: "Taipei Times: Bericht zum Kabel TPE (24.01.2025)",
+        url: "https://taipeitimes.com/News/taiwan/archives/2025/01/24/2003830776",
+        art: "presse"
+      }
+    ],
+    offen: [
+      "ursache"
+    ],
+    geprueftAm: "2026-11-30"
+  },
   {
     id: "perth-indigo-2026",
     datum: "2026-08-08",
@@ -150,6 +763,47 @@ window.NETZ_VORFAELLE = [
     kabel: ["LVRTC Ventspils-Gotland (Fårösund)"],
     netze: [],
     dauerTage: 33,
+    verfahren: [
+      {
+        datum: "2025-01-26",
+        stelle: {
+          de: "Staatsanwaltschaft Schweden",
+          en: "Swedish Prosecution Authority",
+          tr: "İsveç Savcılığı"
+        },
+        entscheidung: {
+          de: "Ermittlungen wegen schwerer Sabotage, das Schiff wird beschlagnahmt.",
+          en: "Investigation into aggravated sabotage, the ship is seized.",
+          tr: "Ağır sabotaj soruşturması başlatıldı, gemiye el konuldu."
+        }
+      },
+      {
+        datum: "2025-02-03",
+        stelle: {
+          de: "Staatsanwaltschaft Schweden",
+          en: "Swedish Prosecution Authority",
+          tr: "İsveç Savcılığı"
+        },
+        entscheidung: {
+          de: "Beschlagnahme aufgehoben.",
+          en: "Seizure lifted.",
+          tr: "El koyma kaldırıldı."
+        }
+      },
+      {
+        datum: "2025-10-13",
+        stelle: {
+          de: "Staatsanwaltschaft Schweden",
+          en: "Swedish Prosecution Authority",
+          tr: "İsveç Savcılığı"
+        },
+        entscheidung: {
+          de: "Ermittlungen eingestellt: ein Unfall durch defekte Ankersicherungen, keine bewusste Handlung.",
+          en: "Investigation closed: an accident caused by faulty anchor securing, no deliberate act.",
+          tr: "Soruşturma kapatıldı: arızalı çapa emniyetinden kaynaklanan bir kaza, kasıtlı bir eylem yok."
+        }
+      }
+    ],
     quellen: [
       {
         name: "Ministerkabinett Lettlands: Mitteilung zum Schaden am LVRTC-Kabel (26.01.2025)",
@@ -175,10 +829,15 @@ window.NETZ_VORFAELLE = [
         name: "The Maritime Executive: Swedish Prosecutors Confirm January Cable Break was Accident by Bulker (14.10.2025)",
         url: "https://maritime-executive.com/article/swedish-prosecutors-confirm-january-cable-break-was-accident-by-bulker",
         art: "presse"
+      },
+      {
+        name: "Åklagarmyndigheten: Förundersökning om grovt sabotage av kommunikationskabel läggs ned (13.10.2025)",
+        url: "https://via.tt.se/pressmeddelande/4098692/forundersokning-om-grovt-sabotage-av-kommunikationskabel-laggs-ned?publisherId=3235540&lang=sv",
+        art: "primaer"
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "ostsee-estlink2-2024",
@@ -208,6 +867,48 @@ window.NETZ_VORFAELLE = [
     kabel: ["EstLink 2", "C-Lion1"],
     netze: [],
     dauerTage: 177,
+    verfahren: [
+      {
+        datum: "2025-08-11",
+        stelle: {
+          de: "Staatsanwaltschaft Finnland",
+          en: "Finnish prosecution service",
+          tr: "Finlandiya savcılığı"
+        },
+        entscheidung: {
+          de: "Anklage gegen Kapitän und zwei Offiziere wegen schwerer Sabotage und schwerer Störung des Fernmeldeverkehrs; vorgeworfen werden vernachlässigte Pflichten, keine absichtliche Beschädigung.",
+          en: "Charges against the master and two officers for aggravated sabotage and aggravated interference with telecommunications; they are accused of neglected duties, not deliberate damage.",
+          tr: "Kaptan ve iki zabit hakkında ağır sabotaj ve haberleşmenin ağır şekilde engellenmesi suçlamasıyla dava açıldı; kasıtlı zarar değil, ihmal edilen görevler suçlanıyor."
+        }
+      },
+      {
+        datum: "2025-10-03",
+        stelle: {
+          de: "Amtsgericht Helsinki",
+          en: "Helsinki District Court",
+          tr: "Helsinki Asliye Mahkemesi"
+        },
+        entscheidung: {
+          de: "Anklage ohne Prüfung zurückgewiesen: Finnisches Strafrecht sei nicht anwendbar, zuständig seien Flaggenstaat oder Heimatstaaten.",
+          en: "Charges dismissed without examination: Finnish criminal law does not apply, the flag state or home states have jurisdiction.",
+          tr: "Dava esasa girilmeden reddedildi: Fin ceza hukuku uygulanamaz, bayrak devleti veya vatandaşı oldukları devletler yetkili."
+        }
+      },
+      {
+        datum: "2026-08-27",
+        stelle: {
+          de: "Hofgericht Helsinki",
+          en: "Helsinki Court of Appeal",
+          tr: "Helsinki İstinaf Mahkemesi"
+        },
+        entscheidung: {
+          de: "Entscheidung aufgehoben, Finnland ist zuständig; der Fall geht zurück an das Amtsgericht. Über die Schuld ist nicht entschieden.",
+          en: "Decision overturned, Finland has jurisdiction; the case returns to the District Court. Guilt has not been decided.",
+          tr: "Karar bozuldu, Finlandiya yetkili; dava Asliye Mahkemesi'ne geri gönderildi. Suç konusunda karar verilmedi."
+        },
+        rechtskraeftig: false
+      }
+    ],
     quellen: [
       {
         name: "Fingrid: Fault in the EstLink 2 connection located in the submarine cable (26.12.2024)",
@@ -233,10 +934,20 @@ window.NETZ_VORFAELLE = [
         name: "The Record: Finland appeals court revives case against Eagle S (27.08.2026)",
         url: "https://therecord.media/finland-appeals-court-revives-case-against-eagle-s",
         art: "presse"
+      },
+      {
+        name: "Amtsgericht Helsinki: Entscheidung in der Sache Eagle S (03.10.2025)",
+        url: "https://www.tuomioistuimet.fi/ajankohtaista/tiedotteet/karajaoikeuden-ratkaisu-eagles-alukseen-liittyvassa-rikosasiassa/",
+        art: "primaer"
+      },
+      {
+        name: "Hofgericht Helsinki: Entscheidung in der Sache Eagle S (27.08.2026)",
+        url: "https://www.tuomioistuimet.fi/ajankohtaista/tiedotteet/tiedote-hovioikeuden-paatoksesta-ns-eagle-s-aluksen-asiassa-r-16-2025-2572/",
+        art: "primaer"
       }
     ],
     offen: ["ursache", "kabel"],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "ostsee-clion1-bcs-2024",
@@ -266,6 +977,21 @@ window.NETZ_VORFAELLE = [
     kabel: ["BCS East-West Interlink", "C-Lion1"],
     netze: [],
     dauerTage: 11,
+    verfahren: [
+      {
+        datum: "2025-04-15",
+        stelle: {
+          de: "Havariekommission Schweden (SHK)",
+          en: "Swedish Accident Investigation Authority (SHK)",
+          tr: "İsveç Kaza Araştırma Kurumu (SHK)"
+        },
+        entscheidung: {
+          de: "Anker über rund 180 Seemeilen geschleppt; ob absichtlich, lässt sich nicht bestimmen. Ermittlungen an Bord waren nicht erlaubt.",
+          en: "Anchor dragged for about 180 nautical miles; whether deliberately cannot be determined. Investigations on board were not allowed.",
+          tr: "Çapa yaklaşık 180 deniz mili sürüklendi; kasıtlı olup olmadığı belirlenemiyor. Gemide soruşturmaya izin verilmedi."
+        }
+      }
+    ],
     quellen: [
       {
         name: "Statens haverikommission (SHK): Promemoria A-166/24 zu YI PENG 3 (15.04.2025)",
@@ -284,7 +1010,7 @@ window.NETZ_VORFAELLE = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-11-30"
   },
   {
     id: "ostafrika-2024",

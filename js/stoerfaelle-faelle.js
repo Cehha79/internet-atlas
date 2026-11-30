@@ -39,7 +39,7 @@
       Klang.doppelton();
     }
 
-    const wahl = H.umschalter(T("stf.filter"), [{ wert: "alle", text: T("allg.alle") }, { wert: "kabel", text: T("stf.kabel") }, { wert: "routing", text: T("stf.routing") }], filter, wert => {
+    const wahl = H.umschalter(T("stf.filter"), [{ wert: "alle", text: T("allg.alle") }, ...S.arten.filter(art => S.liste.some(x => x.art === art)).map(art => ({ wert: art, text: S.artText(art) }))], filter, wert => {
       filter = wert;
       if (!gezeigt().some(f => f.id === aktiv)) aktiv = gezeigt()[0].id;
       waehlen(aktiv, false);
@@ -52,6 +52,9 @@
       if (art === "marke") waehlen(id, true);
     } });
     waehlen(aktiv, false);
+    // Kommt die Seite über einen Verweis auf einen Fall (#faelle=<kennung>), zeigt die Karte gleich seinen Ausschnitt.
+    const verwiesen = S.nachKennung.get(H.adressWahl("faelle"));
+    if (verwiesen && verwiesen.ort) karte.zielen(verwiesen.ort.lon, verwiesen.ort.lat, 2.6);
   }
 
   window.NETZ_SCHAUBILDER = window.NETZ_SCHAUBILDER || {};

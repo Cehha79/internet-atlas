@@ -25,7 +25,8 @@ window.Klang = (() => {
     }
   }
 
-  let an = gespeichert() !== "aus";
+  // Aus, bis eingeschaltet (Entscheidung vom 30.11.2026, wie bei KI-AI-Netz).
+  let an = gespeichert() === "an";
 
   function bereit() {
     if (!kontext) {

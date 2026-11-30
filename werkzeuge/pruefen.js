@@ -213,14 +213,23 @@ if (root) {
 }
 
 const vorfaelle = daten("daten/vorfaelle.js", "NETZ_VORFAELLE");
+
+// Seitenleiste: jeder Bereich gehört zu einer Gruppe, und sein Umfang stimmt mit den Daten überein.
+const leistengruppen = fenster.NETZ_LEISTENGRUPPEN || [];
+const umfangLautDaten = { start: kabel.length, kabel: kabel.length, knoten: knoten.length, stoerfaelle: vorfaelle.length };
+for (const b of bereiche) {
+  if (!leistengruppen.includes(b.gruppe)) melden("Bereich " + b.id + ": Gruppe der Seitenleiste fehlt oder ist unbekannt");
+  if (b.id in umfangLautDaten && b.umfang !== umfangLautDaten[b.id]) melden("Bereich " + b.id + ": umfang " + b.umfang + " weicht von den Daten ab (" + umfangLautDaten[b.id] + ")");
+}
+for (const gruppe of leistengruppen) if (!texte["nav." + gruppe]) melden("Text fehlt: nav." + gruppe);
 if (vorfaelle) {
   umfang["Störfälle"] = vorfaelle.length;
   einmalig(vorfaelle, "Störfall");
   for (const v of vorfaelle) {
     const ort = "Störfall " + v.id;
     if (!istDatum(v.datum)) melden(ort + ": Datum fehlt");
-    if (!["kabel", "routing"].includes(v.art)) melden(ort + ": Art unbekannt");
-    if (!["beben", "vulkan", "hangrutsch", "anker", "fischerei", "fehlkonfiguration", "kapern", "unklar"].includes(v.ursache)) melden(ort + ": Ursache unbekannt");
+    if (!["kabel", "routing", "rechenzentrum", "abschaltung"].includes(v.art)) melden(ort + ": Art unbekannt");
+    if (!["beben", "vulkan", "hangrutsch", "anker", "fischerei", "fehlkonfiguration", "kapern", "drohne", "abschaltung", "unklar"].includes(v.ursache)) melden(ort + ": Ursache unbekannt");
     if (typeof v.gesichert !== "boolean") melden(ort + ": gesichert fehlt");
     dreisprachig(v.titel, ort + " titel");
     dreisprachig(v.text, ort + " text");
@@ -232,6 +241,27 @@ if (vorfaelle) {
     for (const q of v.quellen || []) if (!["primaer", "analyse", "presse"].includes(q.art)) melden(ort + ": Quelle ohne Art");
     if (!v.gesichert && !(v.offen || []).includes("ursache")) melden(ort + ": Ursache nicht gesichert, steht aber nicht unter offen");
     if (!istDatum(v.geprueftAm)) melden(ort + ": geprueftAm fehlt");
+    for (const s of v.verfahren || []) {
+      if (s.datum !== null && !istDatum(s.datum)) melden(ort + ": Verfahren ohne gültiges Datum");
+      dreisprachig(s.stelle, ort + " Verfahren stelle");
+      dreisprachig(s.entscheidung, ort + " Verfahren entscheidung");
+      if ("rechtskraeftig" in s && typeof s.rechtskraeftig !== "boolean") melden(ort + ": rechtskraeftig ist kein Wahrheitswert");
+    }
+  }
+}
+
+const drohungen = daten("daten/drohungen.js", "NETZ_DROHUNGEN");
+if (drohungen) {
+  umfang.Drohungen = drohungen.length;
+  einmalig(drohungen, "Drohung");
+  for (const d of drohungen) {
+    const ort = "Drohung " + d.id;
+    if (!istDatum(d.datum)) melden(ort + ": Datum fehlt");
+    if (!["drohung", "bekennung"].includes(d.art)) melden(ort + ": Art unbekannt");
+    if (!["kein", "moeglich", "teils", "bestritten", "unbestaetigt"].includes(d.folge)) melden(ort + ": Folge unbekannt");
+    for (const feld of ["wer", "inhalt", "danach"]) dreisprachig(d[feld], ort + " " + feld);
+    quellenPruefen(d.quellen, ort);
+    if (!istDatum(d.geprueftAm)) melden(ort + ": geprueftAm fehlt");
   }
 }
 
@@ -270,6 +300,53 @@ if (engstellen) {
     for (const q of e.quellen || []) if (!(fenster.NETZ_ENGSTELLEN_QUELLEN || {})[q]) melden("Engstelle " + e.id + ": unbekannte Quelle " + q);
   }
   quellenPruefen(Object.values(fenster.NETZ_ENGSTELLEN_QUELLEN || {}), "Engstellen");
+}
+
+const inseln = daten("daten/inseln.js", "NETZ_INSELN");
+if (inseln) {
+  umfang.Inseln = inseln.length;
+  einmalig(inseln, "Insel");
+  for (const i of inseln) {
+    dreisprachig(i.name, "Insel " + i.id + " name");
+    if (typeof i.inBetrieb !== "number") melden("Insel " + i.id + ": inBetrieb fehlt");
+    if (!i.fundstelle) melden("Insel " + i.id + ": fundstelle fehlt");
+  }
+  const stand = fenster.NETZ_INSELN_STAND || {};
+  if (!istDatum(stand.geprueftAm)) melden("Inseln: geprueftAm fehlt");
+  quellenPruefen([stand.quelle].filter(Boolean), "Inseln");
+}
+
+const zonen = daten("daten/recht.js", "NETZ_ZONEN");
+if (zonen) {
+  const artikelIds = new Set((fenster.NETZ_ARTIKEL || []).map(a => a.id));
+  for (const z of zonen) {
+    for (const feld of ["name", "lage", "handeln"]) dreisprachig(z[feld], "Zone " + z.id + " " + feld);
+    for (const a of z.artikel || []) if (!artikelIds.has(a)) melden("Zone " + z.id + ": unbekannter Artikel " + a);
+  }
+  for (const a of fenster.NETZ_ARTIKEL || []) {
+    if (!a.wortlaut) melden("Artikel " + a.id + ": Wortlaut fehlt");
+    dreisprachig(a.kern, "Artikel " + a.id + " kern");
+  }
+  const massnahmen = fenster.NETZ_MASSNAHMEN || [];
+  umfang["Maßnahmen"] = massnahmen.length;
+  einmalig(massnahmen, "Maßnahme");
+  for (const m of massnahmen) {
+    for (const feld of ["akteur", "titel", "text"]) dreisprachig(m[feld], "Maßnahme " + m.id + " " + feld);
+    if (!/^\d{4}-\d{2}(-\d{2})?$/.test(m.datum)) melden("Maßnahme " + m.id + ": Datum fehlt");
+    if (typeof m.verbindlich !== "boolean") melden("Maßnahme " + m.id + ": verbindlich fehlt");
+    quellenPruefen([m.quelle], "Maßnahme " + m.id);
+  }
+}
+
+const grosskabel = daten("daten/grosskabel.js", "NETZ_GROSSKABEL");
+if (grosskabel) {
+  umfang.Großkabel = grosskabel.length;
+  einmalig(grosskabel, "Großkabel");
+  for (const g of grosskabel) {
+    for (const feld of ["weg", "text"]) dreisprachig(g[feld], "Großkabel " + g.id + " " + feld);
+    if (!["angekuendigt", "bau", "betrieb"].includes(g.stand)) melden("Großkabel " + g.id + ": Stand unbekannt");
+    quellenPruefen(g.quellen, "Großkabel " + g.id);
+  }
 }
 
 const datenarten = daten("daten/methodik.js", "NETZ_DATENARTEN");

@@ -1,4 +1,4 @@
-// Atlas, Baustein „Flache Karte“: alle ausgewählten Kabel, Anlandeorte und Knoten auf der flächentreuen
+// Atlas, Baustein „Flache Karte“: alle ausgewählten Kabel, Anlandeorte und Knoten auf der flachen
 // Weltkarte, mit Filter, Suche und Auskunft zur Auswahl. Die Auswahl steht in der Adresse (#karte=dunant).
 // Braucht js/atlas.js.
 (() => {
@@ -15,6 +15,7 @@
   let status = "alle";
   let gebiet = "alle";
   let knotenAn = true;
+  let wegeAn = false;
   let frage = "";
 
   function bauen(ziel) {
@@ -70,8 +71,8 @@
       trefferPlatz.replaceChildren(reihe);
     }
 
-    const suche = el("div", "eingabe");
-    const feld = el("input");
+    const suche = el("div", "atlas-suche");
+    const feld = el("input", "feld");
     feld.type = "search";
     feld.autocomplete = "off";
     feld.placeholder = T("atl.suchfeld");
@@ -98,14 +99,29 @@
       knotenWahl.firstChild.setAttribute("aria-pressed", String(knotenAn));
       auffrischen();
     });
+    // Schalter für die tatsächliche Lage in Europa; darunter erscheint die Quellenangabe, solange er an ist.
+    const wegeHinweis = el("p", "notiz atlas-wege");
+    wegeHinweis.hidden = true;
+    const wegeKnopf = el("button", "knopf leise", T("atl.wege"));
+    wegeKnopf.type = "button";
+    wegeKnopf.setAttribute("aria-pressed", "false");
+    wegeKnopf.hidden = !window.NETZ_KABELWEGE;
+    wegeKnopf.addEventListener("click", () => {
+      wegeAn = !wegeAn;
+      wegeKnopf.setAttribute("aria-pressed", String(wegeAn));
+      wegeHinweis.hidden = !wegeAn;
+      wegeHinweis.textContent = T("atl.wegeQuelle") + " " + ((window.NETZ_KABELWEGE || {}).quellen || []).join(", ") + ". " + T("atl.wegeGrenze");
+      karte.setzen({ wege: wegeAn });
+      if (wegeAn) karte.zielen(5, 50, 4);
+    });
     const leiste = el("div", "atlas-leiste");
-    leiste.append(suche, gebietWahl, statusWahl, knotenWahl);
+    leiste.append(suche, gebietWahl, statusWahl, knotenWahl, wegeKnopf);
 
     const seite = el("div", "atlas-seite");
     const neben = el("div", "spalte");
     neben.append(auskunftPlatz, zaehler);
     seite.append(kartenPlatz, neben);
-    ziel.replaceChildren(leiste, trefferPlatz, seite, listenPlatz, H.erklaerung(T("allg.schematisch"), T("atl.projektion")), H.grenze(T("atl.grenze")));
+    ziel.replaceChildren(leiste, trefferPlatz, wegeHinweis, seite, listenPlatz, H.erklaerung(T("allg.schematisch"), T("atl.projektion")), H.grenze(T("atl.grenze")));
     karte = window.Karte.bauen(kartenPlatz, { kabel: gezeigt(), knoten: A.knoten, auswahl, beiWahl: (art, id) => waehlen(art, id) });
     auffrischen();
     suchen();

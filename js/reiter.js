@@ -33,10 +33,10 @@
     const reiter = el("div", "reiter");
     reiter.setAttribute("role", "group");
     reiter.setAttribute("aria-label", T("nav.reiter"));
-    bereich.bausteine.forEach((baustein, nummer) => {
+    bereich.bausteine.forEach(baustein => {
       const knopf = el("button");
       knopf.type = "button";
-      knopf.append(el("span", "", bereich.nr + "." + (nummer + 1)), document.createTextNode(L(baustein.name)));
+      knopf.textContent = L(baustein.name);
       if (schaubilder[baustein.id]) {
         knopf.setAttribute("aria-pressed", String(baustein.id === aktiv));
         knopf.addEventListener("click", () => waehlen(baustein.id, true));
@@ -52,6 +52,7 @@
     kasten.append(rumpf);
     ziel.replaceChildren(reiter, kasten);
     schaubilder[aktiv].bauen(rumpf);
+    window.Rahmen.unterpunkt(aktiv);
   }
 
   document.addEventListener("sprachwechsel", bauen);

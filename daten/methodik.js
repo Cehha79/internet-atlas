@@ -38,6 +38,30 @@ window.NETZ_DATENARTEN = [
     pflege: { de: "Von Hand. Die Zahlen sind Angaben und Schätzungen Dritter.", en: "By hand. The figures are statements and estimates by third parties.", tr: "Elle. Sayılar üçüncü tarafların bilgi ve tahminleridir." }
   },
   {
+    id: "kabelwege",
+    name: { de: "Echte Lage in Europa", en: "Actual routes in Europe", tr: "Avrupa'da gerçek güzergâhlar" },
+    herkunft: { de: "EMODnet Human Activities, Datensatz zur tatsächlichen Lage von Datenkabeln, zusammengeführt von Cogea aus BSH CONTIS, CICA, SHOM, SIGCables, IOI-MOC und OGA. Nutzung frei mit Nennung der Quellen.", en: "EMODnet Human Activities, dataset on the actual location of data cables, compiled by Cogea from BSH CONTIS, CICA, SHOM, SIGCables, IOI-MOC and OGA. Free use with attribution.", tr: "EMODnet Human Activities, veri kablolarının gerçek konumuna ilişkin veri seti; Cogea tarafından BSH CONTIS, CICA, SHOM, SIGCables, IOI-MOC ve OGA verilerinden derlendi. Kaynak belirtilerek serbestçe kullanılabilir." },
+    pflege: { de: "Ein Skript erzeugt die Datei aus den abgerufenen Ebenen und vereinfacht sie auf rund 3 km.", en: "A script generates the file from the downloaded layers and simplifies it to about 3 km.", tr: "Bir betik dosyayı indirilen katmanlardan üretir ve yaklaşık 3 km'ye basitleştirir." }
+  },
+  {
+    id: "drohungen",
+    name: { de: "Drohungen und Bekennungen", en: "Threats and claims", tr: "Tehditler ve üstlenmeler" },
+    herkunft: { de: "Presseberichte und Fachanalysen, die Drohungen oder Bekennungen wiedergeben; strikt getrennt von den belegten Fällen.", en: "Press reports and expert analyses that relay threats or claims; kept strictly apart from the documented cases.", tr: "Tehditleri veya üstlenmeleri aktaran basın haberleri ve uzman analizleri; belgelenmiş olaylardan kesinlikle ayrı tutulur." },
+    pflege: { de: "Von Hand. Zu jedem Eintrag steht, was danach belegt geschah; Personen nur mit ihrem Amt.", en: "By hand. Each entry states what was documented afterwards; people only by their office.", tr: "Elle. Her kaydın yanında sonrasında neyin belgelendiği yazar; kişiler yalnızca makamlarıyla." }
+  },
+  {
+    id: "recht",
+    name: { de: "Schutz und Recht", en: "Protection and law", tr: "Koruma ve hukuk" },
+    herkunft: { de: "Amtlicher englischer Text des Seerechtsübereinkommens und der Konvention von 1884, Mitteilungen der Gerichte, Seiten von EU-Kommission, Rat der EU, NATO, ITU, FCC, Taiwans Präsidialamt und der britischen Regierung.", en: "Official English text of the Convention on the Law of the Sea and the 1884 Convention, court press releases, pages of the European Commission, the Council of the EU, NATO, ITU, the FCC, Taiwan's Presidential Office and the UK government.", tr: "Deniz Hukuku Sözleşmesi ile 1884 Sözleşmesi'nin resmî İngilizce metni, mahkeme açıklamaları, AB Komisyonu, AB Konseyi, NATO, ITU, FCC, Tayvan Cumhurbaşkanlığı ve İngiltere hükümetinin sayfaları." },
+    pflege: { de: "Von Hand. Wortlaute bleiben englisch, Zusammenfassungen sind gekennzeichnet; keine Rechtsberatung.", en: "By hand. Wording stays in English, summaries are marked; not legal advice.", tr: "Elle. Metinler İngilizce kalır, özetler belirtilir; hukuki danışmanlık değildir." }
+  },
+  {
+    id: "inseln",
+    name: { de: "Inseln und ihre Verbindungen", en: "Islands and their connections", tr: "Adalar ve bağlantıları" },
+    herkunft: { de: "Einzelne veröffentlichte Werte aus Yeo u. a. 2026 (Open Access, CC BY 4.0). Die Autoren haben auf der Karte von TeleGeography gezählt; übernommen wird keine Länderliste, nur die Werte mit Fundstelle.", en: "Individual published values from Yeo et al. 2026 (open access, CC BY 4.0). The authors counted on TeleGeography's map; no country list is taken over, only the values with their location in the paper.", tr: "Yeo ve diğerleri 2026'dan (açık erişim, CC BY 4.0) tek tek yayımlanmış değerler. Yazarlar TeleGeography haritasında saydı; ülke listesi alınmaz, yalnızca makaledeki yeriyle birlikte değerler." },
+    pflege: { de: "Von Hand, als Zitat. Neue Werte nur aus einer neuen Veröffentlichung.", en: "By hand, as a quotation. New values only from a new publication.", tr: "Elle, alıntı olarak. Yeni değerler yalnızca yeni bir yayından." }
+  },
+  {
     id: "kennzahlen",
     name: { de: "Kennzahlen der Startseite", en: "Key figures on the start page", tr: "Başlangıç sayfasındaki temel sayılar" },
     herkunft: { de: "Je Zahl eine genannte Quelle: TeleGeography, ITU und ICPC, Packet Clearing House, CIDR Report, root-servers.org.", en: "One named source per figure: TeleGeography, ITU and ICPC, Packet Clearing House, CIDR Report, root-servers.org.", tr: "Her sayı için adı verilen bir kaynak: TeleGeography, ITU ve ICPC, Packet Clearing House, CIDR Report, root-servers.org." },
@@ -45,8 +69,8 @@ window.NETZ_DATENARTEN = [
   },
   {
     id: "land",
-    name: { de: "Landflächen der Karten", en: "Land areas of the maps", tr: "Haritalardaki kara alanları" },
-    herkunft: { de: "Natural Earth, Maßstab 1:110 Mio., gemeinfrei.", en: "Natural Earth, scale 1:110 million, public domain.", tr: "Natural Earth, 1:110 milyon ölçek, kamu malı." },
+    name: { de: "Landflächen und Meerestiefen", en: "Land areas and sea depths", tr: "Kara alanları ve deniz derinlikleri" },
+    herkunft: { de: "Natural Earth, gemeinfrei: Landflächen im Maßstab 1:110 Mio., Meerestiefen 200, 2000 und 4000 m im Maßstab 1:10 Mio.", en: "Natural Earth, public domain: land areas at 1:110 million, sea depths of 200, 2,000 and 4,000 m at 1:10 million.", tr: "Natural Earth, kamu malı: 1:110 milyon ölçekte kara alanları, 1:10 milyon ölçekte 200, 2000 ve 4000 m deniz derinlikleri." },
     pflege: { de: "Ein Skript erzeugt die Datei aus den Geodaten. Grenzen und Küsten sind stark vereinfacht.", en: "A script generates the file from the geodata. Borders and coasts are heavily simplified.", tr: "Bir betik dosyayı coğrafi verilerden üretir. Sınırlar ve kıyılar büyük ölçüde sadeleştirilmiştir." }
   },
   {

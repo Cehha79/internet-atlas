@@ -100,7 +100,7 @@
     const istFern = fall === "fern";
     const balken = el("div", "inh-balken");
     balken.append(
-      H.balken(T("inh.fall.fern"), ms(zeitFern), zeitFern / groesste, "var(--bernstein)"),
+      H.balken(T("inh.fall.fern"), ms(zeitFern), zeitFern / groesste, "var(--gelb)"),
       H.balken(T("inh.fall.nah"), ms(zeitNah), zeitNah / groesste)
     );
     const teile = [

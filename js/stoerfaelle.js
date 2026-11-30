@@ -7,10 +7,14 @@ window.Stoerfaelle = (() => {
   const H = window.Hilfen;
   const liste = [...(window.NETZ_VORFAELLE || [])].sort((a, b) => b.datum.localeCompare(a.datum));
   const nachKennung = new Map(liste.map(f => [f.id, f]));
-  const artText = art => (art === "kabel" ? T("stf.kabel") : T("stf.routing"));
-  const ursachen = { beben: () => T("stf.beben"), vulkan: () => T("stf.vulkan"), hangrutsch: () => T("stf.hangrutsch"), anker: () => T("stf.anker"), fischerei: () => T("stf.fischerei"), fehlkonfiguration: () => T("stf.fehlkonfiguration"), kapern: () => T("stf.kapern"), unklar: () => T("stf.unklar") };
+  // Vier Arten, jede mit einer der geprüften Farben aus css/mosaik.css.
+  const arten = ["kabel", "routing", "rechenzentrum", "abschaltung"];
+  const ARTFARBE = { kabel: "--rot", routing: "--gelb", rechenzentrum: "--blau", abschaltung: "--violett" };
+  const farbname = art => ARTFARBE[art] || "--tinte";
+  const artText = art => T("stf." + art);
+  const ursachen = { beben: () => T("stf.beben"), vulkan: () => T("stf.vulkan"), hangrutsch: () => T("stf.hangrutsch"), anker: () => T("stf.anker"), fischerei: () => T("stf.fischerei"), fehlkonfiguration: () => T("stf.fehlkonfiguration"), kapern: () => T("stf.kapern"), drohne: () => T("stf.drohne"), abschaltung: () => T("stf.staat"), unklar: () => T("stf.unklar") };
   const quellenArt = { primaer: () => T("stf.primaer"), analyse: () => T("stf.analyse"), presse: () => T("stf.presse") };
-  const farbe = art => getComputedStyle(document.documentElement).getPropertyValue(art === "kabel" ? "--akzent" : "--bernstein").trim();
+  const farbe = art => getComputedStyle(document.documentElement).getPropertyValue(farbname(art)).trim();
 
   // Die Ursache in Worten: festgestellt, oder die Vermutung mit dem Vermerk, dass sie nicht gesichert ist.
   function ursacheText(fall) {
@@ -37,7 +41,9 @@ window.Stoerfaelle = (() => {
       return kasten;
     }
     const kopf = el("div", "profil-kopf");
-    kopf.append(el("h3", "", L(fall.titel)), el("span", "profil-status " + (fall.art === "kabel" ? "betrieb" : "geplant"), artText(fall.art)));
+    const art = el("span", "profil-status", artText(fall.art));
+    art.style.setProperty("--f", "var(" + farbname(fall.art) + ")");
+    kopf.append(el("h3", "", L(fall.titel)), art);
     const angaben = el("dl", "profil-angaben");
     const zeile = (name, inhalt) => {
       const wert = el("dd");
@@ -50,6 +56,7 @@ window.Stoerfaelle = (() => {
     if (fall.ort) zeile(T("stf.ort"), L(fall.ort.name));
     if ((fall.kabel || []).length) zeile(T("stf.betroffen"), H.eigenname("span", fall.kabel.join(", ")));
     if ((fall.netze || []).length) zeile(T("stf.netze"), H.eigenname("span", fall.netze.join(", ")));
+    if ((fall.anlagen || []).length) zeile(T("stf.anlagen"), H.eigenname("span", fall.anlagen.join(", ")));
     zeile(T("allg.geprueft"), H.datumText(fall.geprueftAm));
     const quellen = el("ul", "quellenliste");
     for (const q of fall.quellen) {
@@ -61,18 +68,38 @@ window.Stoerfaelle = (() => {
     }
     const abschnitt = el("div", "profil-abschnitt");
     abschnitt.append(el("h4", "", T("allg.quellen")), quellen);
-    kasten.append(kopf, el("p", "profil-text", L(fall.text)), angaben, abschnitt);
+    kasten.append(kopf, el("p", "profil-text", L(fall.text)), angaben);
+    if ((fall.verfahren || []).length) kasten.append(verfahrenBauen(fall.verfahren));
+    kasten.append(abschnitt);
     if (fall.ort) kasten.append(el("p", "profil-notiz", T("stf.ortUngefaehr")));
     return kasten;
   }
 
-  // Zeichenerklärung für Karten mit Störfällen.
-  function legende() {
+  // Verfahren vor Behörden und Gerichten als kleine Zeitleiste; rechtskräftig oder nicht, soweit bekannt.
+  function verfahrenBauen(schritte) {
+    const abschnitt = el("div", "profil-abschnitt");
+    const liste = el("ol", "verfahren");
+    for (const s of schritte) {
+      const punkt = el("li");
+      const kopf = el("div", "verfahren-kopf");
+      kopf.append(el("time", "", s.datum ? H.datumText(s.datum) : T("stf.ohneDatum")), el("b", "", L(s.stelle)));
+      if (s.rechtskraeftig === true) kopf.append(el("span", "schild rechtskraeftig", T("stf.rechtskraeftig")));
+      if (s.rechtskraeftig === false) kopf.append(el("span", "schild offen", T("stf.nichtRechtskraeftig")));
+      punkt.append(kopf, el("p", "", L(s.entscheidung)));
+      liste.append(punkt);
+    }
+    abschnitt.append(el("h4", "", T("stf.verfahren")), liste);
+    return abschnitt;
+  }
+
+  // Zeichenerklärung für Karten mit Störfällen: eine gefüllte Raute je Art mit festgestellter Ursache, dazu der Ring.
+  function legende(faelle) {
+    const da = new Set((faelle || liste).filter(f => f.ort && f.gesichert).map(f => f.art));
     return [
-      { form: "raute", farbe: farbe("kabel"), text: T("stf.kabel") + " · " + T("stf.zahlGesichert") },
-      { form: "ring", farbe: farbe("kabel"), text: T("stf.kabel") + " · " + T("stf.zahlOffen") }
+      ...arten.filter(art => da.has(art)).map(art => ({ form: "raute", farbe: farbe(art), text: artText(art) + " · " + T("stf.zahlGesichert") })),
+      { form: "ring", farbe: farbe("kabel"), text: T("stf.zahlOffen") }
     ];
   }
 
-  return { liste, nachKennung, artText, ursacheText, dauerText, marken, auskunft, farbe, legende };
+  return { liste, nachKennung, arten, farbname, artText, ursacheText, dauerText, marken, auskunft, farbe, legende };
 })();

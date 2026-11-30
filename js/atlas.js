@@ -57,18 +57,34 @@ window.Atlas = (() => {
   }
 
   // Liste der Kabel als Knöpfe; für Bedienung ohne Maus und als Entsprechung zur Zeichnung.
+  // Kabel der Ansicht, nach Meeresgebiet geordnet: je Gebiet eine Reihe mit farbigem Kopf und den Kabeln als Schildern.
+  const GEBIETSFARBE = { atlantik: "--blau", pazifik: "--violett", mittelmeer: "--orange", "europa-asien": "--gelb", afrika: "--tuerkis", indik: "--pink", asien: "--rot", "nord-ostsee": "--gruen", arktis: "--tinte" };
   function kabelListe(liste, aktiv, beiWahl) {
-    const huelle = el("div", "atlas-liste");
-    huelle.append(el("h3", "", T("atl.liste") + " (" + liste.length + ")"));
-    const reihe = el("div", "atlas-knoepfe");
+    const huelle = el("section", "atlas-liste");
+    huelle.append(el("h3", "", T("atl.liste") + " · " + liste.length));
+    const gruppen = new Map();
     for (const k of [...liste].sort((a, b) => a.name.localeCompare(b.name))) {
-      const knopf = H.eigenname("button", k.name);
-      knopf.type = "button";
-      knopf.setAttribute("aria-pressed", String(aktiv && aktiv.art === "kabel" && aktiv.id === k.id));
-      knopf.addEventListener("click", () => beiWahl("kabel", k.id));
-      reihe.append(knopf);
+      if (!gruppen.has(k.gebiet)) gruppen.set(k.gebiet, []);
+      gruppen.get(k.gebiet).push(k);
     }
-    huelle.append(reihe);
+    const reihen = el("div", "atlas-gebiete");
+    for (const gebiet of Object.keys(GEBIETSFARBE).filter(g => gruppen.has(g))) {
+      const reihe = el("div", "atlas-gebiet");
+      reihe.style.setProperty("--f", "var(" + GEBIETSFARBE[gebiet] + ")");
+      const kopf = el("div", "atlas-gebiet-kopf");
+      kopf.append(el("i"), el("b", "", T("gebiet." + gebiet)), el("em", "", String(gruppen.get(gebiet).length)));
+      const knoepfe = el("div", "atlas-knoepfe");
+      for (const k of gruppen.get(gebiet)) {
+        const knopf = H.eigenname("button", k.name);
+        knopf.type = "button";
+        knopf.setAttribute("aria-pressed", String(aktiv && aktiv.art === "kabel" && aktiv.id === k.id));
+        knopf.addEventListener("click", () => beiWahl("kabel", k.id));
+        knoepfe.append(knopf);
+      }
+      reihe.append(kopf, knoepfe);
+      reihen.append(reihe);
+    }
+    huelle.append(reihen);
     return huelle;
   }
 

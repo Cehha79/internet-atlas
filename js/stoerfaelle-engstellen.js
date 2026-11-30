@@ -8,13 +8,14 @@
   const engstellen = window.NETZ_ENGSTELLEN || [];
   const quellen = window.NETZ_ENGSTELLEN_QUELLEN || {};
   if (!engstellen.length) return;
-  let aktiv = engstellen[0].id;
+  // Die Startseite verweist mit #engstellen=<kennung> auf eine bestimmte Engstelle.
+  let aktiv = engstellen.some(e => e.id === window.Hilfen.adressWahl("engstellen")) ? window.Hilfen.adressWahl("engstellen") : engstellen[0].id;
 
   function bauen(ziel) {
     const kartenPlatz = el("div");
     const auskunftPlatz = el("div");
     const listenPlatz = el("div");
-    const farbe = getComputedStyle(document.documentElement).getPropertyValue("--bernstein").trim();
+    const farbe = getComputedStyle(document.documentElement).getPropertyValue("--gelb").trim();
     const marken = () => engstellen.map(e => ({ id: e.id, lat: e.lat, lon: e.lon, name: L(e.name), farbe, form: "raute", groesse: 6 }));
     let karte = null;
 
@@ -54,6 +55,9 @@
       if (art === "marke") waehlen(id);
     } });
     zeigen();
+    // Die Karte zeigt von Anfang an den Ausschnitt der gewählten Engstelle.
+    const start = engstellen.find(eintrag => eintrag.id === aktiv);
+    karte.zielen(start.lon, start.lat, 3);
   }
 
   window.NETZ_SCHAUBILDER = window.NETZ_SCHAUBILDER || {};

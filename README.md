@@ -17,49 +17,54 @@ Angabe trägt Quelle und Prüfdatum. Ein Projekt von **MikaTec**.
 
 ## Ansichten
 
-![Startseite: Lagekarte der ausgewählten Seekabel und Knoten, Kennzahlen und Meldungsband](assets/ansichten/01-start.jpg)
+![Startseite: das Lichtnetz, jedes Kabel in der Farbe seines Meeres, mit Zeitreise von 1858 bis heute](assets/ansichten/01-start.jpg)
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="assets/ansichten/02-atlas-karte.jpg" alt="Atlas: flächentreue Karte mit einem gewählten Kabel"><br><sub>Atlas: flächentreue Karte mit einem gewählten Kabel und seinen Anlandeorten</sub></td>
+    <td width="50%" valign="top"><img src="assets/ansichten/02-atlas-karte.jpg" alt="Atlas: flache Karte mit einem gewählten Kabel"><br><sub>Atlas: flache Weltkarte mit einem gewählten Kabel und seinen Anlandeorten</sub></td>
     <td width="50%" valign="top"><img src="assets/ansichten/03-atlas-globus.jpg" alt="Atlas: dieselben Kabel auf dem Globus"><br><sub>Atlas: dieselben Kabel und Knoten auf dem Globus</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="assets/ansichten/04-kabel.jpg" alt="Kabel: Verzeichnis, Profil und schematischer Verlauf"><br><sub>Kabel: Verzeichnis links, Profil mit Stammdaten, Verlauf und Quellen rechts</sub></td>
-    <td width="50%" valign="top"><img src="assets/ansichten/05-knoten.jpg" alt="Knoten: Internet-Knoten mit Profil und Karte"><br><sub>Knoten: Internet-Knoten mit Betreiber, Größe, Stand und Quelle</sub></td>
+    <td width="50%" valign="top"><img src="assets/ansichten/04-atlas-land.jpg" alt="Atlas: Dein Land im Netz"><br><sub>Atlas: „Dein Land im Netz“, was die Website zu einem Land belegt</sub></td>
+    <td width="50%" valign="top"><img src="assets/ansichten/05-kabel.jpg" alt="Kabel: Verzeichnis, Profil und schematischer Verlauf"><br><sub>Kabel: Verzeichnis links, Profil mit Stammdaten, Verlauf und Quellen rechts</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="assets/ansichten/06-technik-laufzeit.jpg" alt="Technik: Laufzeit über Entfernung"><br><sub>Technik: wie lange Licht in Glasfaser über eine Strecke braucht</sub></td>
-    <td width="50%" valign="top"><img src="assets/ansichten/07-technik-seekabel.jpg" alt="Technik: Aufbau eines Seekabels"><br><sub>Technik: Aufbau, Verstärker und Kapazität eines Seekabels</sub></td>
+    <td width="50%" valign="top"><img src="assets/ansichten/06-kabel-eigentum.jpg" alt="Kabel: wem die Kabel gehören"><br><sub>Kabel: wem die Kabel gehören und wie stark Technikkonzerne beteiligt sind</sub></td>
+    <td width="50%" valign="top"><img src="assets/ansichten/07-knoten.jpg" alt="Knoten: Internet-Knoten mit Profil und Karte"><br><sub>Knoten: Internet-Knoten mit Betreiber, Größe, Stand und Quelle</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="assets/ansichten/08-technik-routing.jpg" alt="Technik: Routing zwischen Netzen"><br><sub>Technik: wie Netze einander Wege melden und was ein Fehler anrichtet</sub></td>
-    <td width="50%" valign="top"><img src="assets/ansichten/09-technik-namensaufloesung.jpg" alt="Technik: Namensauflösung Schritt für Schritt"><br><sub>Technik: wie aus einem Namen eine Adresse wird</sub></td>
+    <td width="50%" valign="top"><img src="assets/ansichten/08-technik-seekabel.jpg" alt="Technik: Aufbau eines Seekabels"><br><sub>Technik: Aufbau, Verstärker und Kapazität eines Seekabels</sub></td>
+    <td width="50%" valign="top"><img src="assets/ansichten/09-technik-umwege.jpg" alt="Technik: Umwege um Suez und Russland"><br><sub>Technik: Umwege um das Rote Meer und Russland</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="assets/ansichten/11-stoerfaelle-zeitachse.jpg" alt="Störfälle: Zeitachse"><br><sub>Störfälle: belegte Kabelschäden und Routing-Vorfälle auf der Zeitachse</sub></td>
-    <td width="50%" valign="top"><img src="assets/ansichten/12-stoerfaelle-faelle.jpg" alt="Störfälle: Karte und Liste"><br><sub>Störfälle: Karte, Liste und Quellen je Fall</sub></td>
+    <td width="50%" valign="top"><img src="assets/ansichten/10-technik-reparatur.jpg" alt="Technik: Reparatur und Lebenslauf eines Kabels"><br><sub>Technik: die Schritte einer Reparatur mit typischer Dauer</sub></td>
+    <td width="50%" valign="top"><img src="assets/ansichten/11-live.jpg" alt="Live: Abrufe nur nach Klick"><br><sub>Live: Erdbeben, Ausfälle und Routing, abgerufen erst nach einem Klick</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="assets/ansichten/10-live.jpg" alt="Live: Abrufe nur nach Klick"><br><sub>Live: Erdbeben, Ausfälle und Routing, abgerufen erst nach einem Klick</sub></td>
-    <td width="50%" valign="top"><img src="assets/ansichten/13-methodik.jpg" alt="Methodik: Datenstand je Datenart"><br><sub>Methodik: Umfang und Prüfdatum je Datenart</sub></td>
+    <td width="50%" valign="top"><img src="assets/ansichten/12-stoerfaelle-zeitachse.jpg" alt="Störfälle: Zeitachse"><br><sub>Störfälle: belegte Fälle je Art auf der Zeitachse</sub></td>
+    <td width="50%" valign="top"><img src="assets/ansichten/13-stoerfaelle-faelle.jpg" alt="Störfälle: Karte und Liste"><br><sub>Störfälle: Karte, Liste und Quellen je Fall</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="assets/ansichten/14-recht-zonen.jpg" alt="Schutz und Recht: wer darf handeln"><br><sub>Schutz und Recht: wer in welcher Meereszone handeln darf</sub></td>
+    <td width="50%" valign="top"><img src="assets/ansichten/15-methodik.jpg" alt="Methodik: Datenstand je Datenart"><br><sub>Methodik: Umfang und Prüfdatum je Datenart</sub></td>
   </tr>
 </table>
 
-Die Bilder zeigen den Stand vom 17.11.2026.
+Die Bilder zeigen den Stand vom 30.11.2026.
 
-## Die acht Bereiche
+## Die neun Bereiche
 
 | Nr. | Bereich | Inhalt |
 |---|---|---|
-| 01 | Start | Lagekarte, Suche, Kennzahlen des Netzes mit Quelle, Meldungsband der jüngsten Störfälle |
-| 02 | Atlas | flächentreue Weltkarte und Globus mit allen ausgewählten Kabeln, Anlandeorten und Knoten |
-| 03 | Kabel | Verzeichnis mit Profil: Länge, Inbetriebnahme, Eigentümer, Anlandeorte, Quellen, offene Angaben |
+| 01 | Lichtnetz | alle Kabel als Lichter in der Farbe ihres Meeres, Zeitreise von 1858 bis heute, Suche, Engstellen, jüngste Störfälle, Kennzahlen mit Quelle |
+| 02 | Atlas | flache Weltkarte und Globus mit allen ausgewählten Kabeln, Anlandeorten und Knoten; „Dein Land im Netz“ zeigt je Land, was die Website belegt, dazu belegte Werte zu Inseln aus einer Studie |
+| 03 | Kabel | Verzeichnis mit Profil: Länge, Inbetriebnahme, Eigentümer, Anlandeorte, Quellen, offene Angaben; wem die Kabel gehören und die neuen Großkabel der Technikkonzerne |
 | 04 | Knoten | Internet-Knoten, Anlandeorte und die Root-Server der Namensauflösung |
-| 05 | Technik | acht bedienbare Schaubilder (Laufzeit, Seekabel, Paketweg, Namensauflösung, Routing, Austauschpunkt, Satellit, Inhalte in der Nähe) und ein Glossar |
+| 05 | Technik | zehn bedienbare Schaubilder (Laufzeit, Seekabel, Paketweg, Namensauflösung, Routing, Austauschpunkt, Satellit, Umwege um Suez und Russland, Reparatur und Lebenslauf, Inhalte in der Nähe) und ein Glossar |
 | 06 | Live | Erdbeben, Ausfälle, Routing-Meldungen und die eigene Verbindung, jeweils erst nach Klick |
-| 07 | Störfälle | belegte Kabelschäden und Routing-Vorfälle auf Zeitachse und Karte, dazu Engstellen |
+| 07 | Störfälle | belegte Kabelschäden, Routing-Vorfälle, getroffene Rechenzentren und Abschaltungen auf Zeitachse und Karte, mit Gerichtsverfahren; Engstellen; Drohungen strikt getrennt im Reiter „Angedroht“ |
 | 08 | Methodik | Datenherkunft, Datenstand, Pflege, Grenzen |
+| 09 | Schutz und Recht | wer nach dem Seerecht handeln darf (je Meereszone, mit Wortlaut), der Streit der Gerichte, alle Verfahren, Maßnahmen von EU, NATO, ITU, USA und Taiwan |
 
 Dazu kommt die Datenschutzseite `datenschutz.html`.
 
@@ -104,10 +109,10 @@ TeleGeography wird nicht verwendet, weil sie nicht frei ist.
 ```text
 netz-atlas/
 ├── index.html, atlas.html, kabel.html, knoten.html, technik.html,
-│   live.html, stoerfaelle.html, methodik.html      ← die acht Bereiche
+│   live.html, stoerfaelle.html, methodik.html, recht.html ← die neun Bereiche
 ├── datenschutz.html     ← Datenschutzhinweise
 ├── globus.html, flachkarte.html   ← Weiterleitungen der früheren Adressen auf den Atlas
-├── css/seekarte.css     ← das Erscheinungsbild
+├── css/mosaik.css       ← das Erscheinungsbild „Mosaik“
 ├── js/                  ← Rahmen, Texte, Karte und je Seite eigene Skripte
 ├── daten/               ← die Datendateien
 ├── data/countries-110m.geojson   ← Geodaten von Natural Earth, Quelle für daten/land.js
@@ -117,17 +122,21 @@ netz-atlas/
 └── .nojekyll            ← GitHub Pages liefert die Dateien unverändert aus
 ```
 
-- `js/bereiche.js` beschreibt die acht Bereiche mit ihren Bausteinen; `js/texte.js` und die Dateien
+- `js/bereiche.js` beschreibt die neun Bereiche mit ihren Bausteinen; `js/texte.js` und die Dateien
   `js/texte-….js` enthalten die Texte der Oberfläche in drei Sprachen.
 - `js/rahmen.js` baut auf jeder Seite Leiste, Kopfzeile und Fußzeile und steuert Sprache, Klang und
   Bewegung. Navigation steht links, der Inhalt rechts; gescrollt wird nur im Inhalt.
-- `js/karte.js` zeichnet die Weltkarte in der flächentreuen Projektion Equal Earth auf eine Leinwand
-  und führt die Kabelverläufe über das Netz der Seewege.
+- `js/karte.js` zeichnet die Weltkarte als flaches Rechteck in der Miller-Projektion (58° Süd bis 80° Nord)
+  auf eine Leinwand und führt die Kabelverläufe über das Netz der Seewege. Entfernungen werden weiter
+  auf der Kugel gerechnet. Die Startseite nutzt dieselbe Projektion für das Lichtnetz (`js/start.js`).
+- Jedes Meeresgebiet hat überall dieselbe Farbe: Atlantik blau, Pazifik violett, Mittelmeer orange,
+  Europa–Asien gelb, Afrika türkis, Indischer Ozean pink, Asien rot, Nord- und Ostsee grün, Arktis weiß.
 - Der Globus nutzt die Bibliothek `globe.gl`, die lokal in `vendor/` liegt und erst geladen wird,
   wenn der Globus gezeigt wird. Sonst kommt die Website ohne fremde Bibliothek aus.
 - Die Seiten binden klassische Skripte ein, keine Module, damit sie auch per `file://` laufen.
   Texte werden nie als HTML eingesetzt.
-- Im Browser gespeichert werden nur drei Einstellungen: Sprache, Klang und Bewegung.
+- Im Browser gespeichert werden nur drei Einstellungen: Sprache, Klang und Bewegung. Der Klang ist aus,
+  bis er eingeschaltet wird.
 
 ## Lokal ansehen
 
@@ -146,6 +155,9 @@ die Website selbst braucht beides nicht.
 | `node werkzeuge/pruefen.js` | prüft Gerüst und Daten: drei Sprachen vollständig, Quellen und Datumsangaben vorhanden, Versionszähler auf allen Seiten gleich, benutzte Textschlüssel vorhanden |
 | `node werkzeuge/links.js` | ruft jede Webadresse aus den Datendateien einmal ab und meldet tote Verweise |
 | `python3 werkzeuge/land-bauen.py` | erzeugt `daten/land.js` aus den Geodaten von Natural Earth |
+| `python3 -I werkzeuge/tiefen-bauen.py <Ordner>` | erzeugt `daten/tiefen.js` (Meerestiefen, Natural Earth, gemeinfrei); Adressen der Quelldateien im Skript |
+| `python3 -I werkzeuge/kabelwege-bauen.py <Ordner>` | erzeugt `daten/kabelwege.js` (tatsächliche Lage in Europa, EMODnet Human Activities, Nennung der Quellen Pflicht) |
+| `node werkzeuge/wikidata-abgleich.js` | vergleicht Länge und Jahre der Kabel mit Wikidata (CC0) und meldet Abweichungen, ändert nichts |
 
 Nach jeder Änderung an einer Datei in `css/`, `js/` oder `daten/` wird deren `?v=` auf allen Seiten
 hochgezählt, die sie einbinden; sonst zeigt der Browser den alten Stand. Der Prüfrhythmus steht auf

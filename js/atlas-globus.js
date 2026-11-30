@@ -51,9 +51,9 @@
       listenPlatz.replaceChildren(A.kabelListe(A.kabel, auswahl, waehlen));
       if (!welt) return;
       const gewaehlt = d => auswahl && auswahl.art === "kabel" && auswahl.id === d.id;
-      welt.pathColor(d => (gewaehlt(d) ? farbe("--bernstein") : d.status === "stillgelegt" ? farbe("--matt") : farbe("--akzent")));
+      welt.pathColor(d => (gewaehlt(d) ? farbe("--gelb") : d.status === "stillgelegt" ? farbe("--tinte-2") : farbe("--f")));
       welt.pathStroke(d => (gewaehlt(d) ? 1.6 : null));
-      welt.pointColor(d => (auswahl && auswahl.art === "knoten" && auswahl.id === d.id ? farbe("--text") : farbe("--bernstein")));
+      welt.pointColor(d => (auswahl && auswahl.art === "knoten" && auswahl.id === d.id ? farbe("--tinte") : farbe("--gelb")));
     }
 
     function waehlen(art, id) {
@@ -85,9 +85,9 @@
       });
       welt = window.Globe()(buehne)
         .backgroundColor("rgba(0,0,0,0)")
-        .showAtmosphere(true).atmosphereColor(farbe("--akzent")).atmosphereAltitude(0.12)
+        .showAtmosphere(true).atmosphereColor(farbe("--f")).atmosphereAltitude(0.12)
         .hexPolygonsData(land).hexPolygonResolution(3).hexPolygonMargin(0.35).hexPolygonUseDots(true)
-        .hexPolygonColor(() => farbe("--matt"))
+        .hexPolygonColor(() => farbe("--tinte-2"))
         .pathsData(A.kabel.map(k => ({ id: k.id, name: k.name, status: k.status, weg: window.Karte.kabelweg(k) })))
         .pathPoints("weg").pathPointLat(p => p[0]).pathPointLng(p => p[1]).pathPointAlt(0.006)
         .pathDashLength(1).pathDashGap(0).pathDashAnimateTime(0).pathTransitionDuration(0)
@@ -98,7 +98,7 @@
         .pointLabel(d => sicher(d.name))
         .onPointClick(d => waehlen("knoten", d.id));
       try {
-        welt.globeMaterial().color.set(farbe("--feld"));
+        welt.globeMaterial().color.set(farbe("--flaeche"));
         welt.globeMaterial().shininess = 4;
       } catch (_) {
         welt.showGlobe(true);

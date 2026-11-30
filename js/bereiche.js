@@ -1,38 +1,41 @@
 // Die acht Bereiche der Website mit ihren Bausteinen, in Deutsch, Englisch und Türkisch.
-// Aus dieser einen Liste entstehen die Navigation, die Seitentitel und die Übersichten.
+// Aus dieser einen Liste entstehen die Navigation, die Seitentitel und die Reiter.
+// gruppe: Abschnitt der Seitenleiste (Reihenfolge in NETZ_LEISTENGRUPPEN). umfang: Zahl in der Leiste, wo sie nicht
+// die Zahl der Bausteine ist; werkzeuge/pruefen.js gleicht sie mit den Daten ab.
 // stand: "geplant" oder "fertig". Bausteine mit einer id stehen auf ihrer Seite als Reiter.
+window.NETZ_LEISTENGRUPPEN = ["ueberblick", "nachschlagen", "verstehen"];
+
 window.NETZ_BEREICHE = [
   {
     id: "start",
     datei: "index.html",
-    nr: "01",
-    name: { de: "Start", en: "Start", tr: "Başlangıç" },
-    titel: { de: "Das Internet", en: "The internet", tr: "İnternet" },
-    akzent: { de: "als Bauwerk", en: "as a structure", tr: "bir yapı olarak" },
+    gruppe: "ueberblick",
+    umfang: 61,
+    name: { de: "Lichtnetz", en: "Network of light", tr: "Işık ağı" },
+    titel: { de: "Das Internet liegt", en: "The internet lies", tr: "İnternet" },
+    akzent: { de: "am Meeresgrund", en: "on the seabed", tr: "deniz dibinde" },
     text: {
-      de: "Seekabel, Knoten und Laufzeiten: wie das weltweite Netz wirklich gebaut ist. Jede Angabe mit Quelle und Datum.",
-      en: "Submarine cables, exchanges and latency: how the global network is actually built. Every figure with source and date.",
-      tr: "Denizaltı kabloları, değişim noktaları ve gecikme süreleri: küresel ağ gerçekte nasıl kurulu. Her bilgi kaynağı ve tarihiyle."
+      de: "Fast der ganze Verkehr zwischen den Kontinenten läuft durch Glasfaserkabel auf dem Meeresboden. Jedes Licht ist ein Kabel, jede Farbe ein Meer.",
+      en: "Almost all traffic between continents runs through fibre-optic cables on the seabed. Every light is a cable, every colour a sea.",
+      tr: "Kıtalar arasındaki trafiğin neredeyse tamamı deniz dibindeki fiber optik kablolardan geçer. Her ışık bir kablo, her renk bir deniz."
     },
     bausteine: [
       {
-        name: { de: "Lagekarte", en: "Overview map", tr: "Genel harita" },
-        text: { de: "Ausgewählte Seekabel und Knoten auf einer Weltkarte", en: "Selected submarine cables and exchanges on a world map", tr: "Seçilmiş denizaltı kabloları ve değişim noktaları dünya haritasında" },
+        anker: "lichtnetz",
+        name: { de: "Zeitreise 1858 bis heute", en: "Time travel 1858 to today", tr: "1858'den bugüne zaman yolculuğu" },
+        text: { de: "Das Netz wächst Jahr für Jahr, jedes Kabel in der Farbe seines Meeres", en: "The network grows year by year, each cable in the colour of its sea", tr: "Ağ yıl yıl büyür, her kablo kendi denizinin renginde" },
         stand: "fertig"
       },
       {
-        name: { de: "Kennzahlen", en: "Key figures", tr: "Temel sayılar" },
-        text: { de: "Das Netz in Zahlen, mit Quelle und Stand", en: "The network in numbers, with source and date", tr: "Sayılarla ağ, kaynağı ve tarihiyle" },
+        anker: "stoerfaelle",
+        name: { de: "Jüngste Störfälle", en: "Latest incidents", tr: "Son arızalar" },
+        text: { de: "Die drei jüngsten belegten Fälle", en: "The three latest documented cases", tr: "Belgelenmiş son üç olay" },
         stand: "fertig"
       },
       {
-        name: { de: "Meldungsband", en: "Incident ticker", tr: "Olay bandı" },
-        text: { de: "Die jüngsten belegten Störfälle als laufende Zeile", en: "The latest documented incidents as a running line", tr: "Belgelenmiş son arızalar kayan satır olarak" },
-        stand: "fertig"
-      },
-      {
-        name: { de: "Suche", en: "Search", tr: "Arama" },
-        text: { de: "Kabel, Ort oder Knoten finden", en: "Find a cable, place or exchange", tr: "Kablo, yer veya değişim noktası bul" },
+        anker: "zahlen",
+        name: { de: "Das Netz in Zahlen", en: "The network in numbers", tr: "Sayılarla ağ" },
+        text: { de: "Kennzahlen mit Quelle und Stand", en: "Key figures with source and date", tr: "Kaynağı ve tarihiyle temel sayılar" },
         stand: "fertig"
       }
     ]
@@ -40,7 +43,7 @@ window.NETZ_BEREICHE = [
   {
     id: "atlas",
     datei: "atlas.html",
-    nr: "02",
+    gruppe: "nachschlagen",
     name: { de: "Atlas", en: "Atlas", tr: "Atlas" },
     titel: { de: "Atlas", en: "Atlas", tr: "Atlas" },
     akzent: { de: "der Leitungen", en: "of the lines", tr: "hatların" },
@@ -53,7 +56,7 @@ window.NETZ_BEREICHE = [
       {
         id: "karte",
         name: { de: "Flache Karte", en: "Flat map", tr: "Düz harita" },
-        text: { de: "Flächentreue Weltkarte mit Kabeln und Knoten", en: "Equal-area world map with cables and exchanges", tr: "Kablolar ve değişim noktalarıyla eş alanlı dünya haritası" },
+        text: { de: "Weltkarte mit Kabeln in den Farben ihrer Meere und Knoten", en: "World map with cables in the colours of their seas and exchanges", tr: "Kablolar denizlerinin renkleriyle ve değişim noktalarıyla dünya haritası" },
         stand: "fertig"
       },
       {
@@ -61,13 +64,20 @@ window.NETZ_BEREICHE = [
         name: { de: "Globus", en: "Globe", tr: "Küre" },
         text: { de: "Dieselben Daten auf der Kugel", en: "The same data on the sphere", tr: "Aynı veriler küre üzerinde" },
         stand: "fertig"
+      },
+      {
+        id: "land",
+        name: { de: "Dein Land im Netz", en: "Your country in the network", tr: "Ağda senin ülken" },
+        text: { de: "Kabel, Anlandeorte, Knoten und Störfälle eines Landes, soweit belegt", en: "Cables, landing places, exchanges and incidents of a country, as far as documented", tr: "Bir ülkenin kabloları, karaya çıkış yerleri, düğümleri ve arızaları, belgelendiği kadarıyla" },
+        stand: "fertig"
       }
     ]
   },
   {
     id: "kabel",
     datei: "kabel.html",
-    nr: "03",
+    gruppe: "nachschlagen",
+    umfang: 61,
     name: { de: "Kabel", en: "Cables", tr: "Kablolar" },
     titel: { de: "Seekabel", en: "Submarine cables", tr: "Denizaltı kabloları" },
     akzent: { de: "im Einzelnen", en: "one by one", tr: "tek tek" },
@@ -91,13 +101,26 @@ window.NETZ_BEREICHE = [
         name: { de: "Verlauf", en: "Route", tr: "Güzergâh" },
         text: { de: "Der schematische Verlauf des gewählten Kabels", en: "The schematic route of the selected cable", tr: "Seçilen kablonun şematik güzergâhı" },
         stand: "fertig"
+      },
+      {
+        anker: "eigentum",
+        name: { de: "Wem die Kabel gehören", en: "Who owns the cables", tr: "Kablolar kime ait" },
+        text: { de: "Eigner der Auswahl und der Wandel zu den Technikkonzernen", en: "Owners in the selection and the shift to tech companies", tr: "Seçkideki sahipler ve teknoloji şirketlerine kayış" },
+        stand: "fertig"
+      },
+      {
+        anker: "grosskabel",
+        name: { de: "Neue Großkabel", en: "New large cables", tr: "Yeni büyük kablolar" },
+        text: { de: "Kabel der Technikkonzerne seit 2024", en: "Cables of the tech companies since 2024", tr: "2024'ten beri teknoloji şirketlerinin kabloları" },
+        stand: "fertig"
       }
     ]
   },
   {
     id: "knoten",
     datei: "knoten.html",
-    nr: "04",
+    gruppe: "nachschlagen",
+    umfang: 21,
     name: { de: "Knoten", en: "Exchanges", tr: "Düğümler" },
     titel: { de: "Knoten", en: "Exchanges", tr: "Düğümler" },
     akzent: { de: "und Anlandeorte", en: "and landing places", tr: "ve karaya çıkış yerleri" },
@@ -130,7 +153,7 @@ window.NETZ_BEREICHE = [
   {
     id: "technik",
     datei: "technik.html",
-    nr: "05",
+    gruppe: "verstehen",
     name: { de: "Technik", en: "Technology", tr: "Teknik" },
     titel: { de: "Technik", en: "Technology", tr: "Teknik" },
     akzent: { de: "zum Anfassen", en: "hands-on", tr: "elle tutulur" },
@@ -183,6 +206,18 @@ window.NETZ_BEREICHE = [
         stand: "fertig"
       },
       {
+        id: "umwege",
+        name: { de: "Umwege", en: "Detours", tr: "Dolambaçlı yollar" },
+        text: { de: "Wege zwischen Europa und Asien ohne Rotes Meer und Russland", en: "Routes between Europe and Asia avoiding the Red Sea and Russia", tr: "Kızıldeniz ve Rusya'yı atlayan Avrupa–Asya yolları" },
+        stand: "fertig"
+      },
+      {
+        id: "reparatur",
+        name: { de: "Reparatur und Lebenslauf", en: "Repair and life cycle", tr: "Onarım ve yaşam döngüsü" },
+        text: { de: "Wie Kabel repariert werden, woran sie brechen und wie lange sie leben", en: "How cables are repaired, what breaks them and how long they live", tr: "Kablolar nasıl onarılır, neden kopar ve ne kadar yaşar" },
+        stand: "fertig"
+      },
+      {
         id: "inhalte",
         name: { de: "Inhalte in der Nähe", en: "Content nearby", tr: "Yakındaki içerik" },
         text: { de: "Warum Inhalte nah am Nutzer gespeichert werden", en: "Why content is stored close to the user", tr: "İçeriğin neden kullanıcıya yakın saklandığı" },
@@ -199,7 +234,7 @@ window.NETZ_BEREICHE = [
   {
     id: "live",
     datei: "live.html",
-    nr: "06",
+    gruppe: "ueberblick",
     name: { de: "Live", en: "Live", tr: "Canlı" },
     titel: { de: "Live", en: "Live", tr: "Canlı" },
     akzent: { de: "auf Knopfdruck", en: "on demand", tr: "tek tuşla" },
@@ -226,14 +261,15 @@ window.NETZ_BEREICHE = [
   {
     id: "stoerfaelle",
     datei: "stoerfaelle.html",
-    nr: "07",
+    gruppe: "ueberblick",
+    umfang: 35,
     name: { de: "Störfälle", en: "Incidents", tr: "Arızalar" },
     titel: { de: "Störfälle", en: "Incidents", tr: "Arızalar" },
     akzent: { de: "mit Beleg", en: "with evidence", tr: "belgeli" },
     text: {
-      de: "Kabelschäden und Routing-Vorfälle, die belegt sind, mit Datum, Ort und Quelle. Ungeklärte Ursachen stehen als ungeklärt da.",
-      en: "Cable damage and routing incidents that are documented, with date, place and source. Unresolved causes are marked as unresolved.",
-      tr: "Belgelenmiş kablo hasarları ve yönlendirme olayları: tarih, yer ve kaynakla. Nedeni bilinmeyenler bilinmiyor olarak işaretlidir."
+      de: "Kabelschäden, Routing-Vorfälle, getroffene Rechenzentren und Abschaltungen, die belegt sind, mit Datum, Ort, Quelle und Gerichtsverfahren. Drohungen stehen getrennt.",
+      en: "Cable damage, routing incidents, struck data centres and shutdowns that are documented, with date, place, source and court proceedings. Threats are kept separate.",
+      tr: "Belgelenmiş kablo hasarları, yönlendirme olayları, vurulan veri merkezleri ve kapatmalar: tarih, yer, kaynak ve yargı süreciyle. Tehditler ayrı durur."
     },
     bausteine: [
       {
@@ -253,13 +289,52 @@ window.NETZ_BEREICHE = [
         name: { de: "Engstellen", en: "Chokepoints", tr: "Dar geçitler" },
         text: { de: "Meerengen, durch die besonders viele Kabel führen", en: "Straits through which especially many cables pass", tr: "İçinden özellikle çok kablo geçen boğazlar" },
         stand: "fertig"
+      },
+      {
+        id: "angedroht",
+        name: { de: "Angedroht", en: "Threatened", tr: "Tehdit edilen" },
+        text: { de: "Drohungen und unbestätigte Bekennungen, getrennt von den belegten Fällen", en: "Threats and unconfirmed claims, kept apart from the documented cases", tr: "Belgelenmiş olaylardan ayrı tutulan tehditler ve doğrulanmamış üstlenmeler" },
+        stand: "fertig"
+      }
+    ]
+  },
+  {
+    id: "recht",
+    datei: "recht.html",
+    gruppe: "verstehen",
+    name: { de: "Schutz und Recht", en: "Protection and law", tr: "Koruma ve hukuk" },
+    titel: { de: "Schutz", en: "Protection", tr: "Koruma" },
+    akzent: { de: "und Recht", en: "and law", tr: "ve hukuk" },
+    text: {
+      de: "Wer darf handeln, wenn ein Kabel am Meeresgrund zerstört wird? Seerecht nach Zonen, die Gerichtsverfahren der letzten Jahre und die Maßnahmen von EU, NATO, ITU, USA und Taiwan.",
+      en: "Who may act when a cable on the seabed is destroyed? The law of the sea by zone, the court cases of recent years and the measures of the EU, NATO, ITU, USA and Taiwan.",
+      tr: "Deniz dibindeki bir kablo tahrip edildiğinde kim harekete geçebilir? Bölgelere göre deniz hukuku, son yılların davaları ve AB, NATO, ITU, ABD ile Tayvan'ın önlemleri."
+    },
+    bausteine: [
+      {
+        id: "zonen",
+        name: { de: "Wer darf handeln", en: "Who may act", tr: "Kim harekete geçebilir" },
+        text: { de: "Meereszonen, Wortlaute des Seerechts und die Fälle darin", en: "Sea zones, wording of the law of the sea and the cases in them", tr: "Deniz bölgeleri, deniz hukuku metinleri ve içlerindeki olaylar" },
+        stand: "fertig"
+      },
+      {
+        id: "gerichte",
+        name: { de: "Gerichte", en: "Courts", tr: "Mahkemeler" },
+        text: { de: "Der Streit um die Zuständigkeit und alle Verfahren", en: "The dispute over jurisdiction and all proceedings", tr: "Yetki tartışması ve tüm yargı süreçleri" },
+        stand: "fertig"
+      },
+      {
+        id: "massnahmen",
+        name: { de: "Maßnahmen", en: "Measures", tr: "Önlemler" },
+        text: { de: "Was Staaten und Bündnisse seit 2024 beschlossen haben", en: "What states and alliances have decided since 2024", tr: "Devletlerin ve ittifakların 2024'ten beri aldığı kararlar" },
+        stand: "fertig"
       }
     ]
   },
   {
     id: "methodik",
     datei: "methodik.html",
-    nr: "08",
+    gruppe: "verstehen",
     name: { de: "Methodik", en: "Method", tr: "Yöntem" },
     titel: { de: "Methodik", en: "Method", tr: "Yöntem" },
     akzent: { de: "und Datenherkunft", en: "and data sources", tr: "ve veri kaynakları" },
@@ -302,7 +377,6 @@ window.NETZ_NEBENSEITEN = [
   {
     id: "datenschutz",
     datei: "datenschutz.html",
-    nr: "",
     name: { de: "Datenschutz", en: "Privacy", tr: "Gizlilik" },
     titel: { de: "Datenschutz", en: "Privacy", tr: "Gizlilik" },
     akzent: { de: "auf dieser Website", en: "on this website", tr: "bu sitede" },
